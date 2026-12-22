@@ -1,26 +1,413 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   BLACKROCK TECH — ROOT DESIGN TOKEN SYSTEM
+   All colors, typography steps, spacing, radii, and motion curves originate
+   from :root variables and map into Tailwind CSS v4 @theme tokens.
+   Zero raw hex codes should appear inside React components.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 1. Root Color Palette System */
+  --palette-surface: #ffffff;
+  --palette-on-surface: #0a0a0a;
+  --palette-surface-alt: #fafaf8;
+  --palette-on-surface-alt: #0a0a0a;
+  --palette-surface-dark: #041a11;
+
+  --palette-primary: #0b2417;
+  --palette-on-primary: #ffffff;
+  --palette-forest: #06281a;
+  --palette-on-forest: #ffffff;
+  --palette-emerald-glow: #1b4332;
+
+  --palette-lime: #d9f99d;
+  --palette-on-lime: #0a0a0a;
+  --palette-lime-bright: #d8ff9e;
+  --palette-on-lime-bright: #0a0a0a;
+  --palette-lime-soft: #ecfccb;
+
+  --palette-muted: #8a8a8a;
+  --palette-secondary-text: #525252;
+  --palette-outline: #e5e5e0;
+  --palette-outline-dark: #1b4332;
+
+  /* 2. Shadcn UI Semantic Aliases */
+  --background: var(--palette-surface);
+  --foreground: var(--palette-on-surface);
+  --card: var(--palette-surface);
+  --card-foreground: var(--palette-on-surface);
+  --popover: var(--palette-surface);
+  --popover-foreground: var(--palette-on-surface);
+  --secondary: var(--palette-surface-alt);
+  --secondary-foreground: var(--palette-on-surface-alt);
+  --accent: var(--palette-lime);
+  --accent-foreground: var(--palette-on-lime);
+  --border: var(--palette-outline);
+  --input: var(--palette-outline);
+  --ring: var(--palette-primary);
+
+  /* 3. Border Radius System */
+  --token-radius-sm: 6px;
+  --token-radius-default: 10px;
+  --token-radius-md: 16px;
+  --token-radius-lg: 24px;
+  --token-radius-xl: 44px;
+  --token-radius-full: 9999px;
+
+  /* 4. Responsive Container & Spacing System */
+  --token-container-max: 1380px;
+  --token-gutter-xs: 4px;
+  --token-gutter-sm: 8px;
+  --token-gutter-md: 16px;
+  --token-gutter-lg: 24px;
+  --token-gutter-xl: 32px;
+  --token-page-margin: clamp(20px, 4vw, 64px);
+  --token-section: clamp(72px, 8vw, 112px);
+  --token-section-lg: clamp(96px, 10vw, 140px);
+
+  /* 5. Typography Scale Tokens */
+  --token-text-display-xl: 80px;
+  --token-leading-display-xl: 1.02;
+  --token-tracking-display-xl: -0.04em;
+
+  --token-text-display-xl-mobile: 32px;
+  --token-leading-display-xl-mobile: 1.08;
+  --token-tracking-display-xl-mobile: -0.03em;
+
+  --token-text-display-lg: 64px;
+  --token-leading-display-lg: 1.05;
+  --token-tracking-display-lg: -0.04em;
+
+  --token-text-display-lg-mobile: 30px;
+  --token-leading-display-lg-mobile: 1.1;
+  --token-tracking-display-lg-mobile: -0.03em;
+
+  --token-text-headline-lg: 48px;
+  --token-leading-headline-lg: 1.08;
+  --token-tracking-headline-lg: -0.03em;
+
+  --token-text-headline-lg-mobile: 28px;
+  --token-leading-headline-lg-mobile: 1.15;
+  --token-tracking-headline-lg-mobile: -0.025em;
+
+  --token-text-headline-md: 32px;
+  --token-leading-headline-md: 1.15;
+  --token-tracking-headline-md: -0.025em;
+
+  --token-text-title-lg: 24px;
+  --token-leading-title-lg: 1.25;
+  --token-tracking-title-lg: -0.02em;
+
+  --token-text-title-md: 18px;
+  --token-leading-title-md: 1.35;
+  --token-tracking-title-md: -0.015em;
+
+  --token-text-body-lg: 18px;
+  --token-leading-body-lg: 1.5;
+  --token-tracking-body-lg: -0.01em;
+
+  --token-text-body-md: 16px;
+  --token-leading-body-md: 1.5;
+  --token-tracking-body-md: -0.005em;
+
+  --token-text-label-lg: 15px;
+  --token-leading-label-lg: 1.3;
+  --token-tracking-label-lg: -0.01em;
+
+  --token-text-label-md: 14px;
+  --token-leading-label-md: 1.3;
+  --token-tracking-label-md: 0em;
+
+  --token-text-label-sm: 12px;
+  --token-leading-label-sm: 1.3;
+  --token-tracking-label-sm: 0.01em;
+
+  /* 6. Motion & Transition Tokens */
+  --token-duration-state-change: 180ms;
+  --token-duration-surface-enter: 450ms;
+  --token-duration-accordion-expand: 320ms;
+  --token-duration-image-reveal: 600ms;
+  --token-duration-sweep: 420ms;
+
+  --token-ease-state-change: ease-out;
+  --token-ease-surface-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --token-ease-accordion-expand: cubic-bezier(0.22, 1, 0.36, 1);
+  --token-ease-image-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --token-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @theme inline {
+  /* Semantic Color Utilities */
+  --color-surface: var(--palette-surface);
+  --color-on-surface: var(--palette-on-surface);
+  --color-surface-alt: var(--palette-surface-alt);
+  --color-on-surface-alt: var(--palette-on-surface-alt);
+  --color-surface-dark: var(--palette-surface-dark);
+  --color-primary: var(--palette-primary);
+  --color-on-primary: var(--palette-on-primary);
+  --color-forest: var(--palette-forest);
+  --color-on-forest: var(--palette-on-forest);
+  --color-emerald-glow: var(--palette-emerald-glow);
+  --color-lime: var(--palette-lime);
+  --color-on-lime: var(--palette-on-lime);
+  --color-lime-bright: var(--palette-lime-bright);
+  --color-on-lime-bright: var(--palette-on-lime-bright);
+  --color-lime-soft: var(--palette-lime-soft);
+  --color-muted: var(--palette-muted);
+  --color-secondary-text: var(--palette-secondary-text);
+  --color-outline: var(--palette-outline);
+  --color-outline-dark: var(--palette-outline-dark);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Font Family Tokens */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Typography Scale Utilities */
+  --text-display-xl: var(--token-text-display-xl);
+  --text-display-xl--line-height: var(--token-leading-display-xl);
+  --text-display-xl--letter-spacing: var(--token-tracking-display-xl);
+  --text-display-xl--font-weight: 500;
+
+  --text-display-xl-mobile: var(--token-text-display-xl-mobile);
+  --text-display-xl-mobile--line-height: var(--token-leading-display-xl-mobile);
+  --text-display-xl-mobile--letter-spacing: var(--token-tracking-display-xl-mobile);
+  --text-display-xl-mobile--font-weight: 500;
+
+  --text-display-lg: var(--token-text-display-lg);
+  --text-display-lg--line-height: var(--token-leading-display-lg);
+  --text-display-lg--letter-spacing: var(--token-tracking-display-lg);
+  --text-display-lg--font-weight: 500;
+
+  --text-display-lg-mobile: var(--token-text-display-lg-mobile);
+  --text-display-lg-mobile--line-height: var(--token-leading-display-lg-mobile);
+  --text-display-lg-mobile--letter-spacing: var(--token-tracking-display-lg-mobile);
+  --text-display-lg-mobile--font-weight: 500;
+
+  --text-headline-lg: var(--token-text-headline-lg);
+  --text-headline-lg--line-height: var(--token-leading-headline-lg);
+  --text-headline-lg--letter-spacing: var(--token-tracking-headline-lg);
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-lg-mobile: var(--token-text-headline-lg-mobile);
+  --text-headline-lg-mobile--line-height: var(--token-leading-headline-lg-mobile);
+  --text-headline-lg-mobile--letter-spacing: var(--token-tracking-headline-lg-mobile);
+  --text-headline-lg-mobile--font-weight: 500;
+
+  --text-headline-md: var(--token-text-headline-md);
+  --text-headline-md--line-height: var(--token-leading-headline-md);
+  --text-headline-md--letter-spacing: var(--token-tracking-headline-md);
+  --text-headline-md--font-weight: 500;
+
+  --text-title-lg: var(--token-text-title-lg);
+  --text-title-lg--line-height: var(--token-leading-title-lg);
+  --text-title-lg--letter-spacing: var(--token-tracking-title-lg);
+  --text-title-lg--font-weight: 500;
+
+  --text-title-md: var(--token-text-title-md);
+  --text-title-md--line-height: var(--token-leading-title-md);
+  --text-title-md--letter-spacing: var(--token-tracking-title-md);
+  --text-title-md--font-weight: 500;
+
+  --text-body-lg: var(--token-text-body-lg);
+  --text-body-lg--line-height: var(--token-leading-body-lg);
+  --text-body-lg--letter-spacing: var(--token-tracking-body-lg);
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: var(--token-text-body-md);
+  --text-body-md--line-height: var(--token-leading-body-md);
+  --text-body-md--letter-spacing: var(--token-tracking-body-md);
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: var(--token-text-label-lg);
+  --text-label-lg--line-height: var(--token-leading-label-lg);
+  --text-label-lg--letter-spacing: var(--token-tracking-label-lg);
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: var(--token-text-label-md);
+  --text-label-md--line-height: var(--token-leading-label-md);
+  --text-label-md--letter-spacing: var(--token-tracking-label-md);
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: var(--token-text-label-sm);
+  --text-label-sm--line-height: var(--token-leading-label-sm);
+  --text-label-sm--letter-spacing: var(--token-tracking-label-sm);
+  --text-label-sm--font-weight: 500;
+
+  /* Border Radius Utilities */
+  --radius-sm: var(--token-radius-sm);
+  --radius-DEFAULT: var(--token-radius-default);
+  --radius-md: var(--token-radius-md);
+  --radius-lg: var(--token-radius-lg);
+  --radius-xl: var(--token-radius-xl);
+  --radius-full: var(--token-radius-full);
+
+  /* Spacing & Container Utilities */
+  --spacing-gutter-xs: var(--token-gutter-xs);
+  --spacing-gutter-sm: var(--token-gutter-sm);
+  --spacing-gutter-md: var(--token-gutter-md);
+  --spacing-gutter-lg: var(--token-gutter-lg);
+  --spacing-gutter-xl: var(--token-gutter-xl);
+  --spacing-page-margin: var(--token-page-margin);
+  --spacing-section: var(--token-section);
+  --spacing-section-lg: var(--token-section-lg);
+
+  /* Transition Utilities */
+  --transition-duration-state-change: var(--token-duration-state-change);
+  --transition-duration-surface-enter: var(--token-duration-surface-enter);
+  --transition-duration-accordion-expand: var(--token-duration-accordion-expand);
+  --transition-duration-image-reveal: var(--token-duration-image-reveal);
+  --transition-duration-sweep: var(--token-duration-sweep);
+
+  --ease-state-change: var(--token-ease-state-change);
+  --ease-surface-enter: var(--token-ease-surface-enter);
+  --ease-accordion-expand: var(--token-ease-accordion-expand);
+  --ease-image-reveal: var(--token-ease-image-reveal);
+  --ease-curtain: var(--token-ease-curtain);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Unified Site Container Shell */
+.site-container {
+  width: 100%;
+  max-width: var(--token-container-max);
+  margin-inline: auto;
+  padding-inline: var(--token-page-margin);
+}
+
+/* Outlined Display Numeral (Horizontal Reel) */
+.reel-num-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--palette-lime);
+}
+
+/* Subtle Forest Texture Grid */
+.forest-grain {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--palette-lime) 6%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Tactile Editorial Film Grain (inspired by human-md.ai) */
+.brt-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Cursor-tracked radial spotlight consuming --mouse-x / --mouse-y CSS vars */
+.brt-spotlight {
+  position: relative;
+}
+
+.brt-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--token-duration-state-change) ease-out;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    color-mix(in srgb, var(--palette-lime) 14%, transparent),
+    transparent 68%
+  );
+}
+
+.brt-spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Bushkoppies-Inspired Upward Pill CTA Sweep */
+.cta-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateY(102%);
+  transition: transform var(--token-duration-sweep) var(--token-ease-accordion-expand);
+  z-index: -1;
+}
+
+.cta-pill:hover::before {
+  transform: translateY(0%);
+}
+
+.cta-pill-primary::before {
+  background-color: var(--palette-lime);
+}
+
+.cta-pill-lime::before {
+  background-color: var(--palette-primary);
+}
+
+/* Base Document Resets (no global heading/paragraph typography overrides) */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+html.brt-scroll-locked,
+html.brt-scroll-locked body {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--palette-surface);
+  color: var(--palette-on-surface);
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Continuous Marquee Animation */
+@keyframes brt-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-brt-marquee {
+  display: flex;
+  width: max-content;
+  animation: brt-marquee 38s linear infinite;
+}
+
+.group\/marquee:hover .animate-brt-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-brt-marquee {
+    animation: none;
+  }
+
+  .cta-pill::before {
+    transition: none;
+  }
 }
