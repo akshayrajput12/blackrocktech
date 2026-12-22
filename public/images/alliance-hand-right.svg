@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none">
+  <defs>
+    <linearGradient id="rh-skin" x1="600" y1="165" x2="15" y2="125" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041a11" stop-opacity="0" />
+      <stop offset="22%" stop-color="#0d3524" stop-opacity="0.75" />
+      <stop offset="58%" stop-color="#1b4332" stop-opacity="0.98" />
+      <stop offset="84%" stop-color="#52796f" />
+      <stop offset="100%" stop-color="#d9f99d" />
+    </linearGradient>
+    <linearGradient id="rh-rim" x1="480" y1="90" x2="20" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9f99d" stop-opacity="0" />
+      <stop offset="50%" stop-color="#d9f99d" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ecfccb" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="rh-shade" x1="350" y1="260" x2="170" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041a11" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0b2417" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sculptural right forearm & reaching hand -->
+  <path
+    d="M600 132 C522 115 442 94 366 96 C308 98 258 112 206 118 C158 124 112 122 66 124 C42 125 22 128 18 136 C15 143 24 150 44 150 C78 150 118 148 156 150 C176 151 190 158 196 168 C172 170 144 176 126 184 C116 189 118 199 129 200 C150 202 182 192 208 190 C216 206 200 228 186 244 C178 254 183 266 196 265 C212 263 230 242 244 222 C250 240 242 264 234 280 C229 290 237 300 248 296 C263 291 275 264 282 239 C288 254 285 274 280 288 C277 296 286 303 295 297 C309 288 319 254 320 222 C354 214 398 208 452 212 C508 216 558 230 600 244 Z"
+    fill="url(#rh-skin)"
+  />
+
+  <!-- Inner finger shadow depth -->
+  <path
+    d="M320 222 C292 216 248 210 208 190 C182 192 150 202 129 200 C122 199 119 195 119 191 C136 202 168 196 196 186 C206 202 196 226 184 242 C185 252 190 262 198 263 C213 260 230 240 244 222 C249 240 242 263 234 279 C234 288 240 297 249 295 C263 290 275 263 282 239 C287 254 284 273 280 287 C280 294 288 300 295 296 C309 287 319 254 320 222 Z"
+    fill="url(#rh-shade)"
+  />
+
+  <!-- Crisp lime rim highlight along top ridge & index fingertip -->
+  <path
+    d="M460 102 C384 92 308 100 226 116 C164 126 98 122 38 126 C24 127 17 131 18 136"
+    stroke="url(#rh-rim)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+</svg>

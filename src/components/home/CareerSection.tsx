@@ -27,12 +27,6 @@ export function CareerSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="min-w-0 lg:col-span-7 flex flex-col gap-10">
             <div className="flex flex-col gap-5">
-              <RevealUp y={12}>
-                <span className="font-mono text-label-sm tracking-wider text-lime">
-                  ## 08 — careers
-                </span>
-              </RevealUp>
-
               <RevealUp delay={0.05} y={24}>
                 <h2
                   id="career-heading"

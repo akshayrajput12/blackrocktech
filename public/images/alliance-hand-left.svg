@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none">
+  <defs>
+    <linearGradient id="lh-skin" x1="0" y1="160" x2="585" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041a11" stop-opacity="0" />
+      <stop offset="22%" stop-color="#0d3524" stop-opacity="0.75" />
+      <stop offset="58%" stop-color="#1b4332" stop-opacity="0.98" />
+      <stop offset="84%" stop-color="#52796f" />
+      <stop offset="100%" stop-color="#d9f99d" />
+    </linearGradient>
+    <linearGradient id="lh-rim" x1="120" y1="90" x2="580" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9f99d" stop-opacity="0" />
+      <stop offset="50%" stop-color="#d9f99d" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ecfccb" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="lh-shade" x1="250" y1="260" x2="430" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041a11" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0b2417" stop-opacity="0.3" />
+    </linearGradient>
+    <filter id="lh-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Sculptural left forearm & reaching hand -->
+  <path
+    d="M0 128 C75 112 155 88 232 92 C288 95 338 112 388 122 C435 131 482 135 530 142 C553 145 574 150 580 158 C584 164 576 172 558 171 C526 170 488 164 446 163 C424 163 406 169 396 179 C415 186 436 198 446 208 C453 215 449 224 438 223 C420 221 398 206 376 198 C365 212 376 234 388 250 C395 260 390 272 378 270 C363 268 348 246 336 225 C329 242 336 266 344 282 C349 292 341 302 330 298 C316 293 305 266 299 241 C293 256 296 276 301 290 C304 298 295 305 286 299 C272 290 263 256 262 224 C230 214 190 206 142 208 C88 210 40 224 0 238 Z"
+    fill="url(#lh-skin)"
+  />
+
+  <!-- Inner finger shadow depth -->
+  <path
+    d="M262 224 C290 218 332 214 376 198 C398 206 420 221 438 223 C445 224 448 220 449 216 C432 226 406 218 380 208 C368 222 378 244 390 258 C388 267 382 271 375 269 C361 264 347 242 336 225 C330 242 337 265 344 281 C344 290 338 299 329 297 C316 292 305 265 299 241 C294 256 297 275 301 289 C301 296 293 302 286 298 C272 289 263 256 262 224 Z"
+    fill="url(#lh-shade)"
+  />
+
+  <!-- Crisp lime rim highlight along top ridge & index fingertip -->
+  <path
+    d="M140 100 C215 88 290 98 370 118 C430 132 496 136 558 147 C573 150 581 155 580 160"
+    stroke="url(#lh-rim)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+</svg>

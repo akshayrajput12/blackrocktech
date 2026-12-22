@@ -54,17 +54,12 @@ export function ServicesAccordionSection() {
     <section
       id="services"
       aria-label={HOME_SERVICES_SECTION_DATA.headline}
-      className="bg-surface text-on-surface py-28 sm:py-36 lg:py-44 border-b border-outline"
+      className="bg-surface text-on-surface py-16 sm:py-20 lg:py-24 border-b border-outline"
     >
       <PageContainer>
         {/* Clean Editorial Header */}
         <div className="pb-12 border-b border-outline flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="min-w-0 flex flex-col gap-5">
-            <RevealUp y={12}>
-              <span className="font-mono text-label-sm tracking-wider text-secondary-text">
-                ## 03 — capabilities
-              </span>
-            </RevealUp>
             <RevealUp delay={0.05} y={24}>
               <h2 className="font-display text-[clamp(32px,4.6vw,64px)] leading-[1.02] tracking-[-0.035em] max-w-[16ch] text-on-surface text-balance">
                 Seven{" "}

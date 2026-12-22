@@ -113,18 +113,20 @@ export function ScrollWordReveal({
 
   return (
     <div ref={containerRef}>
-      <Tag className={className}>
+      <Tag className={className} aria-label={text}>
         {words.map((word, idx) => {
           const start = idx / words.length;
           const end = Math.min(start + 1 / words.length + 0.12, 1);
           return (
-            <ScrollWordToken
-              key={`${word}-${idx}`}
-              word={word}
-              progress={scrollYProgress}
-              range={[start, end]}
-              dimOpacity={dimOpacity}
-            />
+            <React.Fragment key={`${word}-${idx}`}>
+              <ScrollWordToken
+                word={word}
+                progress={scrollYProgress}
+                range={[start, end]}
+                dimOpacity={dimOpacity}
+              />
+              {idx < words.length - 1 ? " " : null}
+            </React.Fragment>
           );
         })}
       </Tag>

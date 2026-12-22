@@ -17,15 +17,9 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="bg-forest text-on-forest forest-grain border-y border-outline-dark py-28 sm:py-36 lg:py-44"
+      className="bg-forest text-on-forest forest-grain border-y border-outline-dark py-16 sm:py-20 lg:py-24"
     >
       <PageContainer>
-        <RevealUp y={10}>
-          <span className="inline-block font-mono text-label-sm tracking-wider text-lime">
-            ## 01 — who we are
-          </span>
-        </RevealUp>
-
         {/* Centerpiece Scroll-Scrubbed Editorial Statement */}
         <div className="py-10 lg:py-16 border-b border-outline-dark">
           <ScrollWordReveal

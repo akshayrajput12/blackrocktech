@@ -12,12 +12,12 @@ import type {
 } from "@/types/site";
 
 export const HERO_DATA = {
-  eyebrow: "• Full-Stack, UI/UX & Data Science",
-  collaboration: "Now partnered with BioClinPharm",
-  headlinePrimary: "Full-stack software,",
-  headlineSecondary: "UI/UX & data science.",
+  eyebrow: "US IT Consulting & Engineering",
+  collaboration: "Lansdale, PA · Partnered with BioClinPharm",
+  headlinePrimary: "Cloud, data &",
+  headlineSecondary: "modern software.",
   description:
-    "BlackRock Tech designs and engineers scalable web platforms, bespoke UI/UX design systems, cloud infrastructure, and applied AI pipelines—now strategically partnered with BioClinPharm.",
+    "We help startups, mid-market teams, and enterprises modernize technology, automate cloud ops, and ship scalable web, mobile & AI systems.",
   primaryCta: {
     label: "Explore services",
     href: "#services",
@@ -99,35 +99,35 @@ export const HERO_DATA = {
     },
   ] satisfies HeroPanelItem[],
   stats: [
-    { value: "7+", label: "Core Tech Practices" },
-    { value: "Full-Stack", label: "Web, UI/UX & Cloud" },
-    { value: "Global", label: "US & India Delivery Hubs" },
+    { value: "AWS & Azure", label: "Cloud & DevOps" },
+    { value: "ETL & BI", label: "Tableau, Power BI & AI" },
+    { value: "US & India", label: "11–50 Specialists" },
   ] satisfies StatItem[],
 };
 
 export const ABOUT_DATA = {
   eyebrow: "• About BlackRock Tech",
-  headline: "Engineering modern software with precision design & data science.",
+  headline: "Modernize technology. Optimize operations. Scale with confidence.",
   leadParagraph:
-    "BlackRock Tech is a software engineering, UI/UX design, and data science company building high-craft web platforms, intelligent analytics pipelines, and resilient cloud products for modern enterprises.",
+    "BlackRock Tech LLC is a US-based IT consulting and technology services firm specializing in Cloud Engineering, DevOps, Data Analytics, Application Development, and Enterprise Digital Solutions.",
   visionParagraph:
-    "From token-driven design systems and full-stack Next.js applications to AI automation—now partnered with BioClinPharm to bring modern software engineering to healthcare and life sciences.",
+    "From AWS, Azure, Kubernetes, and Terraform to Tableau/Power BI, AI workflows, and IT staff augmentation—we deliver cost-effective systems built on trust and transparency.",
   values: [
     {
-      title: "Engineering Craft",
-      description: "Clean modular architecture and strict type safety in every release",
+      title: "Cloud & DevOps",
+      description: "AWS, Azure, CI/CD, Kubernetes & Terraform automation",
     },
     {
-      title: "Design Precision",
-      description: "Accessible UI/UX systems that feel effortless across devices",
+      title: "Data & BI Analytics",
+      description: "ETL pipelines, big data, Tableau & Power BI dashboards",
     },
     {
-      title: "Data Intelligence",
-      description: "Actionable analytics, machine learning, and reliable data flows",
+      title: "App & AI Engineering",
+      description: "Web, mobile, APIs & applied AI-driven solutions",
     },
     {
-      title: "Strategic Partnership",
-      description: "Co-building domain platforms alongside partners like BioClinPharm",
+      title: "IT Staff Augmentation",
+      description: "Vetted engineering talent & dedicated delivery teams",
     },
   ] satisfies ValueChipItem[],
   labBanner: SITE_ASSETS.techStudioTeam,
@@ -269,26 +269,26 @@ export const PROCESS_DATA = {
 };
 
 export const PARTNER_BIOCLINPHARM_DATA = {
-  eyebrow: "• Strategic Partnership",
-  badge: "Now Partnered with BioClinPharm",
-  headline: "Now partnered with BioClinPharm for regulated digital & clinical innovation.",
+  eyebrow: "• Strategic Alliance",
+  badge: "BlackRock Tech × BioClinPharm",
+  headline: "Now partnered with BioClinPharm.",
   summary:
-    "BlackRock Tech partners with BioClinPharm to fuse modern full-stack engineering, intuitive UI/UX design, and scalable data pipelines with specialized clinical trial operations, biostatistics, and regulatory expertise.",
-  openCardCta: "Explore BioClinPharm Partnership",
+    "Fusing BlackRock Tech's cloud, data & app engineering with BioClinPharm's clinical trial operations, biostatistics, and regulatory expertise.",
+  openCardCta: "Explore Partnership",
   visitServicesCta: "See Joint Capabilities",
   image: SITE_ASSETS.partnerLabPreview,
   highlights: [
     {
       label: "Digital Clinical Portals",
-      detail: "Modern React/Next.js investigator and sponsor dashboards with real-time study visibility.",
+      detail: "Investigator & sponsor dashboards with real-time study visibility.",
     },
     {
-      label: "Data Science × Biostatistics",
-      detail: "Automated data pipelines connecting EDC capture with SAS, R, and CDISC workflows.",
+      label: "Data × Biostatistics",
+      detail: "Automated ETL pipelines connecting EDC capture with SAS, R & CDISC.",
     },
     {
       label: "Shared Global Footprint",
-      detail: "Coordinated engineering and clinical teams spanning US and India delivery hubs.",
+      detail: "Coordinated engineering and clinical teams across US & India hubs.",
     },
   ],
   modal: {
@@ -417,26 +417,26 @@ export const CONTACT_DATA = {
     },
     {
       label: "Phone",
-      lines: ["+91-9182665924 / +91-9390281309", "USA +1 (484) 630-1569"],
+      lines: ["USA +1 (479) 696-1171", "+91-9182665924 / +91-9390281309"],
       tabular: true,
     },
     {
-      label: "Registered Office",
+      label: "US Headquarters",
+      lines: [
+        "1690 Sumneytown Pike, Ste 250 PMB 2563, Lansdale, PA 19446-4882",
+      ],
+    },
+    {
+      label: "India Office",
       lines: [
         "#11, Bhannergerghatta road, Bangalore, Karnataka, India Pincode-560076",
       ],
     },
     {
-      label: "Hyderabad",
-      lines: [
-        "Flat - 14, Block-B, Maheshwari Towers, Prem Nagar Rd, Shyam Rao Nagar, Banjara Hills, Hyderabad, Telangana 500034",
-      ],
-    },
-    {
-      label: "USA Offices",
+      label: "Regional Hubs",
       lines: [
         "332 Sugartown Road, Devon, Pennsylvania, 19333",
-        "Riddle Road, Cincinnati, Ohio, 45220",
+        "Banjara Hills, Hyderabad, Telangana 500034",
       ],
     },
   ] satisfies ContactDetailGroup[],

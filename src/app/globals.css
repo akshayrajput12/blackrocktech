@@ -373,6 +373,11 @@ body {
   overflow-x: clip;
 }
 
+:focus-visible {
+  outline: 2px solid var(--palette-lime);
+  outline-offset: 3px;
+}
+
 img,
 video {
   max-width: 100%;

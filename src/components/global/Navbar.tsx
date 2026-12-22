@@ -43,7 +43,7 @@ export function Navbar() {
   const isExpanded = isScrolled && scrolledOpenPath === pathname;
   const mobileOpen = mobileOpenPath === pathname;
   const activeMenu = activeMenuState?.path === pathname ? activeMenuState.key : null;
-  const showDesktopBar = !isScrolled || isExpanded;
+  const showDesktopBar = true;
 
   const cancelClose = React.useCallback(() => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);

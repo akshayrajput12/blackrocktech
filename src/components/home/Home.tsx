@@ -28,8 +28,8 @@ export function Home() {
       <ProcessSection />
       <PartnerBioClinPharmSection />
       <TestimonialsSection />
-      <CareerSection />
       <ContactSection />
+      <CareerSection />
       <FinalCtaSection />
     </>
   );

@@ -10,9 +10,9 @@ import type {
 
 export const BRAND_CONFIG: BrandConfig = {
   name: "BLACKROCK TECH",
-  tagline: "Software Engineering, UI/UX & Data Science",
-  collaborationBadge: "Now Partnered with BioClinPharm",
-  copyright: "© 2026 BLACKROCK TECH. All rights reserved.",
+  tagline: "Cloud, DevOps, Data & App Engineering",
+  collaborationBadge: "US IT Consulting · Partnered with BioClinPharm",
+  copyright: "© 2026 BLACKROCK TECH LLC. All rights reserved.",
   contactEmail: "hr@bioclinpharm.com",
 };
 
@@ -243,12 +243,14 @@ export const FOOTER_COLUMNS: {
     heading: "Contact",
     items: [
       { text: "hr@bioclinpharm.com" },
+      { text: "USA +1 (479) 696-1171", tabular: true },
       { text: "+91-9182665924 / +91-9390281309", tabular: true },
-      { text: "USA +1 (484) 630-1569", tabular: true },
+      {
+        text: "1690 Sumneytown Pike, Ste 250 PMB 2563, Lansdale, PA 19446-4882",
+      },
       {
         text: "#11, Bhannergerghatta road, Bangalore, Karnataka, India Pincode-560076",
       },
-      { text: "332 Sugartown Road, Devon, Pennsylvania, 19333" },
     ],
   },
 };

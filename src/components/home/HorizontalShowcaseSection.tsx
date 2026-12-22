@@ -2,13 +2,22 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "framer-motion";
 import { HORIZONTAL_REEL_DATA } from "@/data/home";
 import { PageContainer } from "@/components/global/PageContainer";
 import { NorthEastArrow } from "@/components/global/MotionPrimitives";
-import { useSmoothScroll } from "@/components/global/SmoothScrollProvider";
+
+const REEL_SERVICE_ROUTES: Record<string, string> = {
+  "01": "/services/full-stack-software-development",
+  "02": "/services/ui-ux-product-design",
+  "03": "/services/data-science-and-ai-engineering",
+  "04": "/services/cloud-infrastructure-and-devops",
+  "05": "/services/enterprise-tech-and-clinical-systems",
+};
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +35,7 @@ export function HorizontalShowcaseSection() {
   const progressRef = React.useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = React.useState(0);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollTo } = useSmoothScroll();
+  const router = useRouter();
 
   React.useEffect(() => {
     const section = sectionRef.current;
@@ -35,7 +44,7 @@ export function HorizontalShowcaseSection() {
 
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 768px)", () => {
+    mm.add("(min-width: 1024px)", () => {
       const getDistance = () =>
         Math.max(0, track.scrollWidth - section.clientWidth);
 
@@ -45,11 +54,13 @@ export function HorizontalShowcaseSection() {
         scrollTrigger: {
           trigger: section,
           pin: true,
-          scrub: 1,
+          scrub: 0.5,
+          fastScrollEnd: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          snap: 1 / (HORIZONTAL_REEL_DATA.items.length - 1),
           start: "top top",
-          end: () => `+=${getDistance()}`,
+          end: () => `+=${Math.round(getDistance() * 0.65)}`,
           onUpdate: (self) => {
             if (progressRef.current) {
               progressRef.current.style.transform = `scaleX(${self.progress})`;
@@ -114,10 +125,7 @@ export function HorizontalShowcaseSection() {
       {!shouldReduceMotion && (
         <div className="hidden md:block absolute inset-x-0 top-0 z-20 pt-10 pointer-events-none">
           <PageContainer className="flex flex-col gap-3.5">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-label-sm tracking-wider text-lime">
-                ## 03 — capabilities reel
-              </span>
+            <div className="flex items-center justify-end gap-4">
               <span className="font-mono text-label-sm tracking-wider text-on-forest/80 tabular-nums">
                 <span className="text-lime">{currentStr}</span> / {totalStr}
               </span>
@@ -136,9 +144,6 @@ export function HorizontalShowcaseSection() {
       {/* Stacked Header: Mobile always, plus Desktop when reduced-motion is active */}
       <div className={shouldReduceMotion ? "pt-20 pb-10" : "md:hidden pt-20 pb-10"}>
         <PageContainer className="flex flex-col gap-4">
-          <span className="font-mono text-label-sm tracking-wider text-lime">
-            ## 03 — capabilities reel
-          </span>
           <h2 className="font-display text-[clamp(32px,4.4vw,56px)] leading-[1.04] tracking-[-0.035em] text-on-forest max-w-[16ch] text-balance">
             {HORIZONTAL_REEL_DATA.headline}
           </h2>
@@ -154,12 +159,14 @@ export function HorizontalShowcaseSection() {
             : "w-full max-w-[var(--token-container-max)] mx-auto px-page-margin flex flex-col gap-8 pb-24 md:max-w-none md:mx-0 md:px-0 md:pb-0 md:flex-row md:gap-0 md:w-max md:h-[100svh]"
         }
       >
-        {HORIZONTAL_REEL_DATA.items.map((item) => (
+        {HORIZONTAL_REEL_DATA.items.map((item) => {
+          const targetHref = REEL_SERVICE_ROUTES[item.number] ?? "/services";
+          return (
           <article
             key={item.number}
             data-reel-card
             data-cursor="Explore"
-            onClick={() => scrollTo("#services")}
+            onClick={() => router.push(targetHref)}
             className={
               shouldReduceMotion
                 ? "group/reel relative w-full min-h-[440px] md:min-h-[520px] rounded-lg border border-outline-dark flex items-end overflow-hidden cursor-pointer"
@@ -200,8 +207,8 @@ export function HorizontalShowcaseSection() {
                 }`}
               >
                 <div className="min-w-0 lg:col-span-8 flex flex-col gap-5">
-                  <span className="font-mono text-label-sm tracking-wider text-lime">
-                    {`### ${item.number} — ${item.category}`}
+                  <span className="inline-flex w-fit items-center rounded-full border border-lime/30 bg-forest/70 px-3.5 py-1 font-mono text-label-sm tracking-wider text-lime">
+                    {`${item.number} · ${item.category}`}
                   </span>
                   <h3 className="max-w-[14ch] font-display text-[clamp(32px,4.4vw,64px)] leading-[1.02] tracking-[-0.035em] text-on-forest text-balance">
                     {item.title}
@@ -218,22 +225,20 @@ export function HorizontalShowcaseSection() {
                   >
                     {item.number}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      scrollTo("#services");
-                    }}
-                    className="inline-flex items-center gap-2 font-mono text-label-sm tracking-wider text-lime/90 transition-colors duration-state-change ease-state-change hover:text-lime group/btn rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark cursor-pointer motion-reduce:transition-none"
+                  <Link
+                    href={targetHref}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-lime px-6 font-label text-label-md text-on-lime transition-transform duration-state-change ease-state-change hover:scale-[1.03] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark cursor-pointer motion-reduce:transition-none"
                   >
                     <span>Explore service</span>
-                    <NorthEastArrow className="h-3.5 w-3.5 transition-transform duration-state-change group-hover/reel:translate-x-0.5 group-hover/reel:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/reel:translate-x-0 motion-reduce:group-hover/reel:translate-y-0" />
-                  </button>
+                    <NorthEastArrow className="h-4 w-4 transition-transform duration-state-change group-hover/reel:translate-x-0.5 group-hover/reel:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover/reel:translate-x-0 motion-reduce:group-hover/reel:translate-y-0" />
+                  </Link>
                 </div>
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

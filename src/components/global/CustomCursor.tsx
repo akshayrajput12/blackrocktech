@@ -19,7 +19,7 @@ export function CustomCursor() {
   React.useEffect(() => {
     if (shouldReduceMotion) return;
 
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
     if (!mediaQuery.matches) return;
 
     const el = cursorRef.current;
@@ -79,7 +79,7 @@ export function CustomCursor() {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className={`fixed top-0 left-0 z-[70] pointer-events-none select-none [@media(hover:none)]:hidden transition-opacity duration-state-change ${
+      className={`hidden lg:block fixed top-0 left-0 z-[70] pointer-events-none select-none [@media(hover:none)]:hidden transition-opacity duration-state-change ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -91,11 +91,11 @@ export function CustomCursor() {
         }`}
       />
 
-      {/* Contextual 88px Circular Verb Bubble */}
+      {/* Contextual 72px Circular Verb Bubble */}
       <span
         ref={bubbleRef}
-        className={`flex items-center justify-center min-w-[88px] h-[88px] px-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary text-lime border border-lime/50 font-label text-label-sm uppercase tracking-wider shadow-lg transition-transform duration-surface-enter ease-surface-enter ${
-          hasLabel ? "scale-100 opacity-100" : "scale-0 opacity-0"
+        className={`flex items-center justify-center min-w-[72px] h-[72px] px-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary text-lime border border-lime/50 font-label text-label-sm uppercase tracking-wider shadow-lg transition-transform duration-surface-enter ease-surface-enter ${
+          hasLabel ? "scale-100 opacity-90" : "scale-0 opacity-0"
         }`}
       >
         {label}

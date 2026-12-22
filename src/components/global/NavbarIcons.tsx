@@ -188,7 +188,7 @@ export function MobileNavDrawer({
                       <div className="mt-1 flex flex-col gap-1 pb-2 pl-2">
                         {key === "services" && (
                           <Link href="/services" onClick={(e) => onLinkClick(e, "/services")} className="py-1.5 font-label text-label-md text-primary">
-                            All Clinical Services
+                            All Services
                           </Link>
                         )}
                         {items.map((item) => (

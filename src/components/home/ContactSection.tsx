@@ -78,12 +78,6 @@ export function ContactSection() {
           {/* Left: Condensed Contact Details & Global Hubs */}
           <div className="min-w-0 lg:col-span-5 flex flex-col gap-10">
             <div className="flex flex-col gap-5">
-              <RevealUp y={12}>
-                <span className="font-mono text-label-sm tracking-wider text-secondary-text">
-                  ## 09 — contact
-                </span>
-              </RevealUp>
-
               <RevealUp delay={0.05} y={24}>
                 <h2
                   id="contact-heading"
@@ -167,6 +161,8 @@ export function ContactSection() {
                     <Input
                       type="email"
                       required
+                      autoComplete="email"
+                      className="min-h-[52px] text-base"
                       value={formState.email}
                       onChange={(e) => {
                         setSubmitted(false);
@@ -183,10 +179,12 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-md text-on-surface">
-                      {CONTACT_DATA.form.companyLabel}
+                      {CONTACT_DATA.form.companyLabel} <span className="text-secondary-text font-normal">(optional)</span>
                     </span>
                     <Input
                       type="text"
+                      autoComplete="organization"
+                      className="min-h-[52px] text-base"
                       value={formState.company}
                       onChange={(e) => {
                         setSubmitted(false);
