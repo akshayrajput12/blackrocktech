@@ -461,11 +461,11 @@ export function HeroSection() {
               <b />
               <b />
             </span>
-            <p className="font-display text-[17px] leading-[1.15] font-medium text-on-surface">
+            <h4>
               Cloud &amp;
               <br />
               DevOps Systems.
-            </p>
+            </h4>
             <p>
               AWS, Azure, K8s
               <br />
@@ -490,11 +490,11 @@ export function HeroSection() {
               ))}
               <i className="plus">+</i>
             </span>
-            <p className="font-display text-[17px] leading-[1.15] font-medium text-on-surface">
+            <h4>
               Data, AI &amp;
               <br />
               App Engineering.
-            </p>
+            </h4>
             <p>
               ETL, BI &amp; IT Staff
               <br />

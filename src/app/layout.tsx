@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/global/SmoothScrollProvider";
 import { Preloader } from "@/components/global/Preloader";
+import { PageTransition } from "@/components/global/PageTransition";
 import { CustomCursor } from "@/components/global/CustomCursor";
 import { Navbar } from "@/components/global/Navbar";
 import { Footer } from "@/components/global/Footer";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="bg-surface text-on-surface font-body antialiased selection:bg-lime selection:text-on-lime min-h-screen flex flex-col">
         <SmoothScrollProvider>
           <Preloader />
+          <PageTransition />
           <CustomCursor />
           <Navbar />
           <main className="flex-1 w-full min-w-0">{children}</main>
