@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SITE_METADATA } from "@/data/site";
 import { SmoothScrollProvider } from "@/components/global/SmoothScrollProvider";
 import { Preloader } from "@/components/global/Preloader";
 import { PageTransition } from "@/components/global/PageTransition";
@@ -17,9 +18,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "BlackRock Tech — Full-Stack Engineering, UI/UX & Data Science",
-  description:
-    "BlackRock Tech builds full-stack web software, UI/UX design systems, applied data science & AI pipelines, cloud DevOps, and enterprise platforms—now partnered with BioClinPharm.",
+  title: SITE_METADATA.title,
+  description: SITE_METADATA.description,
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

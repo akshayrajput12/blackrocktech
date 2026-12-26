@@ -1,94 +1,100 @@
 import { SITE_ASSETS } from "@/data/assets";
+import { SERVICE_TITLES } from "@/data/services";
+import {
+  BRAND_CONFIG,
+  OFFICES,
+  PARTNER,
+  getRegionPhoneSummary,
+} from "@/data/site";
 import type { ContactPageData } from "@/types/contact";
+
+const PHONE_SUMMARY = getRegionPhoneSummary();
 
 export const CONTACT_PAGE_DATA: ContactPageData = {
   eyebrow: "• Contact",
-  collaborationBadge: "Now partnered with BioClinPharm",
+  collaborationBadge: `Now partnered with ${PARTNER.name}`,
   headlinePrimary: "Let's start a conversation.",
-  headlineSecondary: "Software, UI/UX & AI.",
+  headlineSecondary: "Staffing, Biometrics & Cloud.",
   description:
-    "Reach out to BlackRock Tech to discuss full-stack web & mobile engineering, UI/UX design systems, data science pipelines, cloud DevOps, or joint solutions with our partner BioClinPharm.",
+    `Reach out to BlackRock Tech for Clinical & IT Staffing, FSP Consulting / Managed Services, CDM, SAS Programming, Biostatistics, or Cloud & Software Engineering—partnered with ${PARTNER.name}.`,
   officeImage: SITE_ASSETS.contactOfficeRoom,
   directEmail: {
     eyebrow: "• Direct email",
-    email: "hr@bioclinpharm.com",
+    email: BRAND_CONFIG.contactEmail,
     description:
-      "For software project enquiries, product design engagements, BioClinPharm joint solutions, and career submissions.",
+      `For staffing requests, FSP managed pods, CDM/SAS/Biostatistics studies, software builds, and ${PARTNER.name} joint solutions.`,
   },
   phoneLines: {
     eyebrow: "• Phone lines",
     lines: [
       {
-        region: "India",
-        numbers: "+91-9182665924 / +91-9390281309",
+        region: "USA",
+        numbers: PHONE_SUMMARY.usa,
       },
       {
-        region: "USA",
-        numbers: "+1 (479) 696-1171",
+        region: "India",
+        numbers: PHONE_SUMMARY.india,
       },
     ],
   },
   form: {
     eyebrow: "• Project enquiry",
-    heading: "Tell us about your digital product.",
-    services: [
-      "Full-Stack Software Development",
-      "UI/UX & Product Design",
-      "Data Science & AI Engineering",
-      "Mobile & Cross-Platform Apps",
-      "Cloud Infrastructure & DevOps",
-      "Enterprise Tech & BioClinPharm Solutions",
-      "QA Automation & Security",
+    heading: "Tell us about your program or hiring need.",
+    fields: [
+      {
+        key: "name",
+        label: "Name",
+        type: "text",
+        placeholder: "Your full name",
+        required: true,
+      },
+      {
+        key: "email",
+        label: "Email",
+        type: "email",
+        placeholder: "name@company.com",
+        required: true,
+      },
+      {
+        key: "phone",
+        label: "Phone",
+        type: "tel",
+        placeholder: "+1 (479) 000-0000",
+        extraClass: "tabular-nums",
+      },
+      {
+        key: "company",
+        label: "Company",
+        type: "text",
+        placeholder: "Sponsor / Organization name",
+      },
     ],
-    footerNote: "BlackRock Tech · Partnered with BioClinPharm",
+    serviceLabel: "Service",
+    messageLabel: "Message",
+    messagePlaceholder:
+      "Share your staffing role, FSP scope, CDM/SAS/Biostatistics timeline, or software build requirements.",
+    services: SERVICE_TITLES,
+    footerNote: `BlackRock Tech · Partnered with ${PARTNER.name}`,
     submitLabel: "Submit enquiry",
   },
   offices: {
     eyebrow: "• Global offices",
-    heading: "India and United States locations.",
-    items: [
-      {
-        number: "01",
-        region: "India",
-        city: "Bangalore",
-        address:
-          "#11, Bhannergerghatta road, Bangalore, Karnataka, India Pincode-560076",
-        phone: "+91-9182665924",
-      },
-      {
-        number: "02",
-        region: "India",
-        city: "Hyderabad",
-        address:
-          "Flat - 14, Block-B, Maheshwari Towers, Prem Nagar Rd, Shyam Rao Nagar, Banjara Hills, Hyderabad, Telangana",
-        phone: "+91-9390281309",
-      },
-      {
-        number: "03",
-        region: "USA",
-        city: "Lansdale, PA (HQ)",
-        address: "1690 Sumneytown Pike, Ste 250 PMB 2563, Lansdale, PA 19446-4882",
-        phone: "+1 (479) 696-1171",
-      },
-      {
-        number: "04",
-        region: "USA",
-        city: "Devon, PA",
-        address: "332 Sugartown Road, Devon, Pennsylvania, 19333",
-        phone: "+1 (479) 696-1171",
-      },
-    ],
+    heading: "United States and India locations.",
+    description:
+      "Select an office tab below to view its address, direct phone line, Google Map preview, and turn-by-turn directions.",
+    items: OFFICES,
   },
   careersBanner: {
     eyebrow: "• Careers",
-    heading: "Looking to join our software, UI/UX, and data science team?",
+    heading:
+      "Looking to join our clinical biometrics, staffing, and engineering team?",
     description:
-      "Send your resume or portfolio directly to hr@bioclinpharm.com for opportunities in full-stack engineering, product design, cloud DevOps, and applied AI.",
-    email: "hr@bioclinpharm.com",
+      `Send your resume or portfolio directly to ${BRAND_CONFIG.contactEmail} for opportunities across CDM, SAS Programming, Biostatistics, Full-Stack, UI/UX, and Cloud DevOps.`,
+    email: BRAND_CONFIG.contactEmail,
   },
   finalCta: {
-    collaboration: "BlackRock Tech · Now partnered with BioClinPharm",
-    heading: "Ready to build your next digital platform?",
+    collaboration: `BlackRock Tech · Now partnered with ${PARTNER.name}`,
+    heading: "Ready to scale your clinical or technology program?",
     buttonLabel: "Start an enquiry",
   },
 };

@@ -17,14 +17,14 @@ interface ServicesListSectionProps {
 const ACCORDION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
- * Interactive 7-service editorial accordion with left-to-right lime sweep,
- * inverted dark ink typography, and dark-forest badge inversion on active/hover.
+ * Interactive 12-service editorial accordion (5 featured core offerings first,
+ * followed by 7 engineering practices) with left-to-right lime sweep.
  */
 export function ServicesListSection({
   onEnquireService,
 }: ServicesListSectionProps) {
   const [openId, setOpenId] = React.useState<string | null>(
-    "full-stack"
+    SERVICES_DETAIL_DATA[0]?.id ?? null
   );
   const shouldReduceMotion = useReducedMotion();
 
@@ -82,16 +82,31 @@ export function ServicesListSection({
                     >
                       {service.number}
                     </span>
-                    <span
-                      className={cn(
-                        "font-headline text-title-lg sm:text-headline-md transition-[color,transform] duration-state-change ease-state-change",
-                        isOpen
-                          ? "text-on-lime"
-                          : "text-on-forest group-hover:text-on-lime group-hover:translate-x-1"
+                    <div className="min-w-0 flex flex-wrap items-center gap-3">
+                      <span
+                        className={cn(
+                          "font-headline text-title-lg sm:text-headline-md transition-[color,transform] duration-state-change ease-state-change",
+                          isOpen
+                            ? "text-on-lime"
+                            : "text-on-forest group-hover:text-on-lime group-hover:translate-x-1"
+                        )}
+                      >
+                        {service.title}
+                      </span>
+                      {service.featured && (
+                        <Badge
+                          variant={isOpen ? "darkOutline" : "limeCompact"}
+                          className={cn(
+                            "transition-colors duration-state-change",
+                            isOpen
+                              ? "bg-forest text-on-forest border-forest"
+                              : "group-hover:bg-forest group-hover:text-on-forest group-hover:border-forest"
+                          )}
+                        >
+                          Core
+                        </Badge>
                       )}
-                    >
-                      {service.title}
-                    </span>
+                    </div>
                   </div>
                   <ChevronDown
                     aria-hidden="true"

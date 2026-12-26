@@ -50,11 +50,11 @@ export function NavbarMegaMenu({
           onMouseLeave={onMouseLeave}
           role="region"
           aria-label="Expanded navigation directory"
-          className="hidden lg:block pointer-events-auto absolute left-1/2 top-0.5 z-30 w-[min(820px,calc(100vw-4rem))] xl:w-[min(840px,calc(100vw-29rem))] -translate-x-1/2 rounded-[28px] border border-outline bg-surface px-7 pb-7 pt-20 shadow-2xl"
+          className="hidden lg:block pointer-events-auto absolute left-1/2 top-0.5 z-30 w-[min(860px,calc(100vw-4rem))] xl:w-[min(880px,calc(100vw-24rem))] -translate-x-1/2 rounded-[28px] border border-outline bg-surface px-7 pb-7 pt-20 shadow-2xl"
         >
           {activeMenu === "services" ? (
             <div className="grid grid-cols-12 items-stretch gap-6 border-t border-outline pt-5">
-              <div className="col-span-6 flex flex-col gap-1">
+              <div className="col-span-6 flex max-h-[380px] flex-col gap-1 overflow-y-auto pr-1">
                 {NAV_MEGA_MENU_SERVICES.map((service) => {
                   const isActive = service.id === activeService.id;
                   return (
@@ -151,26 +151,48 @@ export function NavbarMegaMenu({
                     {column.heading}
                   </p>
                   <div className="flex flex-col gap-1.5">
-                    {column.items.map((item) => (
-                      <Link
-                        key={item.title}
-                        href={item.href}
-                        onClick={(e) => onLinkClick(e, item.href)}
-                        className="group flex items-start gap-3.5 rounded-md border border-transparent p-2.5 transition-colors duration-state-change hover:border-outline hover:bg-surface-alt"
-                      >
-                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-outline bg-surface-alt text-on-surface transition-colors duration-state-change group-hover:border-primary/20 group-hover:bg-lime/50 group-hover:text-primary">
-                          <NavbarIcon name={item.icon} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <span className="block font-label text-label-md text-on-surface group-hover:text-primary">
-                            {item.title}
+                    {column.items.map((item) =>
+                      item.external ? (
+                        <a
+                          key={item.title}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-start gap-3.5 rounded-md border border-transparent p-2.5 transition-colors duration-state-change hover:border-outline hover:bg-surface-alt"
+                        >
+                          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-outline bg-surface-alt text-on-surface transition-colors duration-state-change group-hover:border-primary/20 group-hover:bg-lime/50 group-hover:text-primary">
+                            <NavbarIcon name={item.icon} />
                           </span>
-                          <span className="mt-0.5 block line-clamp-2 text-label-sm text-secondary-text">
-                            {item.subtitle}
+                          <div className="min-w-0 flex-1">
+                            <span className="block font-label text-label-md text-on-surface group-hover:text-primary">
+                              {item.title}
+                            </span>
+                            <span className="mt-0.5 block line-clamp-2 text-label-sm text-secondary-text">
+                              {item.subtitle}
+                            </span>
+                          </div>
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.title}
+                          href={item.href}
+                          onClick={(e) => onLinkClick(e, item.href)}
+                          className="group flex items-start gap-3.5 rounded-md border border-transparent p-2.5 transition-colors duration-state-change hover:border-outline hover:bg-surface-alt"
+                        >
+                          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-outline bg-surface-alt text-on-surface transition-colors duration-state-change group-hover:border-primary/20 group-hover:bg-lime/50 group-hover:text-primary">
+                            <NavbarIcon name={item.icon} />
                           </span>
-                        </div>
-                      </Link>
-                    ))}
+                          <div className="min-w-0 flex-1">
+                            <span className="block font-label text-label-md text-on-surface group-hover:text-primary">
+                              {item.title}
+                            </span>
+                            <span className="mt-0.5 block line-clamp-2 text-label-sm text-secondary-text">
+                              {item.subtitle}
+                            </span>
+                          </div>
+                        </Link>
+                      )
+                    )}
                   </div>
                 </div>
               ))}

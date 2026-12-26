@@ -5,30 +5,10 @@ import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HERO_DATA } from "@/data/home";
+import type { HeroOrbitPanel } from "@/types/site";
 import { PageContainer } from "@/components/global/PageContainer";
 import { useSmoothScroll } from "@/components/global/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
-
-// Center portrait and curved orbit tile assets preserved from OrbitHero.
-const IMG = {
-  man: "https://cdn.21st.dev/video-assets/user_301d0tM3ttjC11Mt7h14MfjnxiI/b67bebc2-a070-486b-9ef5-9a4a3fbb885c.webp",
-  m: "/images/fullstack-engineering-studio.jpg",
-  n: "/images/uiux-design-systems.jpg",
-  h: "/images/hero-panel-analytics.jpg",
-};
-
-const CARD_AVATARS = [
-  "/images/hero-panel-analytics.jpg",
-  "/images/uiux-design-systems.jpg",
-  "/images/tech-team-collaboration.jpg",
-];
-
-const TRUST_AVATARS = [
-  "/images/fullstack-engineering-studio.jpg",
-  "/images/hero-panel-dna.jpg",
-  "/images/lab-team-collaboration.jpg",
-  "/images/clinical-data-pipeline.jpg",
-];
 
 const CSS = `
 :where(.oh *){box-sizing:border-box;margin:0;padding:0}
@@ -42,7 +22,7 @@ const CSS = `
 .oh .h1{left:0;right:0;top:68px;text-align:center;font-family:var(--font-display);color:var(--palette-on-surface)}
 .oh .h1 .l1{display:block;font-weight:500;font-size:94px;line-height:84px;letter-spacing:-.045em}
 .oh .h1 .l2{display:block;font-style:italic;font-weight:400;font-size:90px;line-height:84px;letter-spacing:-.04em;color:var(--palette-secondary-text)}
-.oh .sub{left:0;right:0;top:250px;margin:0 auto;max-width:620px;text-align:center;font-size:16.5px;line-height:23px;color:var(--palette-secondary-text);letter-spacing:-.01em}
+.oh .sub{left:0;right:0;top:248px;margin:0 auto;max-width:680px;text-align:center;font-size:15.5px;line-height:22px;color:var(--palette-secondary-text);letter-spacing:-.01em}
 .oh .proof{left:0;right:0;top:372px;text-align:center;font-size:13px;letter-spacing:.01em;color:var(--palette-secondary-text)}
 .oh .btn{top:314px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:500;letter-spacing:-.015em;cursor:pointer;transition:transform .25s ease,background-color .2s ease,color .2s ease}
 .oh .go{left:532px;width:190px;background:var(--palette-primary);color:var(--palette-on-primary);box-shadow:0 10px 24px -12px rgba(11,36,23,.5)}
@@ -72,7 +52,7 @@ const CSS = `
 .oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:var(--palette-surface-alt)!important;box-shadow:none}
 .oh .pn i{position:absolute;left:20px;top:50%;width:27px;height:27px;margin-top:-13.5px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .oh .pn i svg{width:13px;height:13px}
-.oh .pn b{position:absolute;left:58px;font-size:18.5px;font-weight:500;letter-spacing:-.025em;color:var(--palette-on-surface);line-height:20px}
+.oh .pn b{position:absolute;left:58px;font-size:17.5px;font-weight:500;letter-spacing:-.025em;color:var(--palette-on-surface);line-height:20px}
 .oh .pn small{position:absolute;left:58px;font-size:10.4px;color:var(--palette-secondary-text);letter-spacing:-.005em;white-space:nowrap}
 .oh .ic-g{background:linear-gradient(150deg,var(--palette-lime-bright),var(--palette-lime))}
 .oh .ic-p{background:linear-gradient(150deg,var(--palette-emerald-glow),var(--palette-forest))}
@@ -160,48 +140,25 @@ const CSS = `
 const CHAT =
   '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="currentColor"/></svg>';
 
-type Panel = [
-  number,
-  number,
-  number,
-  number,
-  "card" | "tile" | "glass" | "drk",
-  string | [string, string, string, string?] | undefined
-];
-
-// [angle, arc, y, height, kind, extra]
-const P: Panel[] = [
-  [-18.1, 33.5, -34.3, 84.2, "card", ["ic-g", "Full-Stack", "Next.js & TypeScript.", "h"]],
-  [-4.9, 29.2, 102, 74.5, "card", ["ic-p", "UI/UX", "Design systems & motion.", undefined]],
-  [47.3, 38.9, 43.6, 74.1, "card", ["ic-o", "Data & AI", "Applied ML pipelines.", undefined]],
-  [-41.5, 29.6, 86.4, 89.7, "tile", "m"],
-  [44.3, 29, 157.6, 75.6, "tile", "n"],
-  [-103.8, 24, -30, 92, "card", ["ic-b", "Cloud", "Resilient DevOps.", undefined]],
-  [112.6, 20.8, -22, 90, "drk", undefined],
-  [-105.2, 21, 90.9, 73, "tile", "h"],
-  [-127.3, 16, 72.5, 78, "glass", undefined],
-  [115.5, 25, 120, 70, "card", ["ic-k", "Mobile", "iOS & Android sync.", undefined]],
-  [150, 22, -30, 92, "card", ["ic-t", "BioClinPharm", "Life sciences tech.", undefined]],
-  [178, 26, 70, 84, "tile", "m"],
-  [-150, 22, -25, 100, "glass", undefined],
-  [-175, 18, 150, 50, "glass", undefined],
-];
-
 function inner(
-  k: Panel[4],
-  x: Panel[5],
+  k: HeroOrbitPanel[4],
+  x: HeroOrbitPanel[5],
   W: string,
   H: number
 ): string {
+  const tiles = HERO_DATA.orbitTileAssets;
   if (k === "card" && Array.isArray(x)) {
     const hz = x[3]
-      ? `background:linear-gradient(90deg,rgba(255,255,255,.94) 38%,rgba(255,255,255,.3)),url(${IMG.h}) center/cover;`
+      ? `background:linear-gradient(90deg,rgba(255,255,255,.94) 38%,rgba(255,255,255,.3)),url(${tiles.h}) center/cover;`
       : "";
-    const iconColor = x[0] === "ic-p" || x[0] === "ic-k" ? "color:#fff;" : "color:var(--palette-primary);";
+    const iconColor =
+      x[0] === "ic-p" || x[0] === "ic-k"
+        ? "color:#fff;"
+        : "color:var(--palette-primary);";
     return `<div class="pn glass" style="width:${W}px;height:${H}px;${hz}"><div class="ct"><i class="${x[0]}" style="${iconColor}">${CHAT}</i><b style="top:${H / 2 - 21}px">${x[1]}</b><small style="top:${H / 2 + 4}px">${x[2]}</small></div></div>`;
   }
   if (k === "tile" && typeof x === "string") {
-    const src = IMG[x as keyof typeof IMG] ?? IMG.m;
+    const src = tiles[x as keyof typeof tiles] ?? tiles.m;
     return `<div class="pn tile" style="width:${W}px;height:${H}px;background-image:url(${src});background-position:${x === "n" ? "70% 100%" : "50% 40%"}"></div>`;
   }
   return `<div class="pn ${k}" style="width:${W}px;height:${H}px"></div>`;
@@ -262,7 +219,7 @@ export function HeroSection() {
     path.style.cssText = `width:${2 * (R + 3)}px;height:${2 * (R + 3)}px;left:${-(R + 3)}px;top:${-(R + 3)}px;transform:translateY(-52px) rotateX(90deg)`;
     spin.parentNode?.insertBefore(path, spin);
 
-    const panels = P.map((p) => {
+    const panels = HERO_DATA.orbitPanels.map((p) => {
       const [phi, arc, y, H, k, extra] = p;
       const n = Math.ceil(arc / MAXSTEP);
       const d = arc / n;
@@ -322,7 +279,7 @@ export function HeroSection() {
 
   return (
     <section id="home" ref={root} className="bg-surface border-b border-outline">
-      {/* Dedicated Mobile Hero (< 768px): crisp typography, zero scaled stage, zero 3D RAF overhead */}
+      {/* Dedicated Mobile Hero (< 768px) */}
       <div className="md:hidden pt-10 pb-14">
         <PageContainer className="flex flex-col gap-6">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-outline bg-surface-alt px-3.5 py-1.5 font-mono text-label-sm text-secondary-text">
@@ -337,7 +294,7 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="font-body text-body-md text-secondary-text max-w-[38ch] text-pretty">
+          <p className="font-body text-body-md text-secondary-text max-w-[40ch] text-pretty">
             {HERO_DATA.description}
           </p>
 
@@ -361,7 +318,7 @@ export function HeroSection() {
           </div>
 
           <p className="font-mono text-label-sm text-secondary-text">
-            11–50 specialists · US &amp; India hubs · Reply within 1 business day
+            {HERO_DATA.proofLine}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -382,179 +339,177 @@ export function HeroSection() {
       <div className={cn("oh hidden md:block")}>
         <style>{CSS}</style>
         <div className="oh-stage">
-        <p className="abs eyebrow">
-          {HERO_DATA.eyebrow} · {HERO_DATA.collaboration}
-        </p>
+          <p className="abs eyebrow">
+            {HERO_DATA.eyebrow} · {HERO_DATA.collaboration}
+          </p>
 
-        <h1 className="abs h1">
-          <span className="l1">{HERO_DATA.headlinePrimary}</span>
-          <span className="l2">{HERO_DATA.headlineSecondary}</span>
-        </h1>
+          <h1 className="abs h1">
+            <span className="l1">{HERO_DATA.headlinePrimary}</span>
+            <span className="l2">{HERO_DATA.headlineSecondary}</span>
+          </h1>
 
-        <p className="abs sub">{HERO_DATA.description}</p>
+          <p className="abs sub">{HERO_DATA.description}</p>
 
-        <a
-          href={HERO_DATA.secondaryCta.href}
-          onClick={(e) => handleAnchor(e, HERO_DATA.secondaryCta.href)}
-          className="abs btn go"
-        >
-          <span>{HERO_DATA.secondaryCta.label}</span>
-          <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" />
-        </a>
+          <a
+            href={HERO_DATA.secondaryCta.href}
+            onClick={(e) => handleAnchor(e, HERO_DATA.secondaryCta.href)}
+            className="abs btn go"
+          >
+            <span>{HERO_DATA.secondaryCta.label}</span>
+            <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" />
+          </a>
 
-        <a
-          href={HERO_DATA.primaryCta.href}
-          onClick={(e) => handleAnchor(e, HERO_DATA.primaryCta.href)}
-          className="abs btn watch"
-        >
-          <i>
-            <Arrow d="M3 9L9 3M4 3h5v5" />
-          </i>
-          <span>{HERO_DATA.primaryCta.label}</span>
-        </a>
+          <a
+            href={HERO_DATA.primaryCta.href}
+            onClick={(e) => handleAnchor(e, HERO_DATA.primaryCta.href)}
+            className="abs btn watch"
+          >
+            <i>
+              <Arrow d="M3 9L9 3M4 3h5v5" />
+            </i>
+            <span>{HERO_DATA.primaryCta.label}</span>
+          </a>
 
-        <p className="abs proof">
-          11–50 specialists · US &amp; India hubs · Reply within 1 business day
-        </p>
+          <p className="abs proof">{HERO_DATA.proofLine}</p>
 
-        <svg className="abs lines" viewBox="0 0 1440 981" aria-hidden="true">
-          <path
-            className="base"
-            style={{ "--len": "240" } as CSSProperties}
-            d="M219 446C219 520 262 598 420 612"
-          />
-          <path
-            className="base"
-            style={{ "--len": "230" } as CSSProperties}
-            d="M1216 548C1214 604 1176 646 1016 662"
-          />
-          <path className="pulse" d="M219 446C219 520 262 598 420 612" />
-          <path className="pulse r" d="M1216 548C1214 604 1176 646 1016 662" />
-        </svg>
+          <svg className="abs lines" viewBox="0 0 1440 981" aria-hidden="true">
+            <path
+              className="base"
+              style={{ "--len": "240" } as CSSProperties}
+              d="M219 446C219 520 262 598 420 612"
+            />
+            <path
+              className="base"
+              style={{ "--len": "230" } as CSSProperties}
+              d="M1216 548C1214 604 1176 646 1016 662"
+            />
+            <path className="pulse" d="M219 446C219 520 262 598 420 612" />
+            <path className="pulse r" d="M1216 548C1214 604 1176 646 1016 662" />
+          </svg>
 
-        <div className="abs scene" aria-hidden="true">
-          <div className="world">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="man" src={IMG.man} alt="" />
-            <div className="ringwrap">
-              <div className="orb">
-                <div className="spin" ref={spinRef} />
+          <div className="abs scene" aria-hidden="true">
+            <div className="world">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="man" src={HERO_DATA.centerPortraitUrl} alt="" />
+              <div className="ringwrap">
+                <div className="orb">
+                  <div className="spin" ref={spinRef} />
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="card cardL">
-          <div
-            className="float card"
-            style={{
-              position: "absolute",
-              inset: 0,
-              boxShadow: "none",
-              background: "transparent",
-            }}
-          >
-            <span className="wave" aria-hidden="true">
-              <b />
-              <b />
-              <b />
-              <b />
-              <b />
-            </span>
-            <h4>
-              Cloud &amp;
-              <br />
-              DevOps Systems.
-            </h4>
-            <p>
-              AWS, Azure, K8s
-              <br />
-              &amp; Terraform.
-            </p>
+          <div className="card cardL">
+            <div
+              className="float card"
+              style={{
+                position: "absolute",
+                inset: 0,
+                boxShadow: "none",
+                background: "transparent",
+              }}
+            >
+              <span className="wave" aria-hidden="true">
+                <b />
+                <b />
+                <b />
+                <b />
+                <b />
+              </span>
+              <h4>
+                {HERO_DATA.leftCard.titleLines[0]}
+                <br />
+                {HERO_DATA.leftCard.titleLines[1]}
+              </h4>
+              <p>
+                {HERO_DATA.leftCard.subtitleLines[0]}
+                <br />
+                {HERO_DATA.leftCard.subtitleLines[1]}
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div className="card cardR">
-          <div
-            className="float card"
-            style={{
-              position: "absolute",
-              inset: 0,
-              boxShadow: "none",
-              background: "transparent",
-            }}
-          >
-            <span className="stack" aria-hidden="true">
-              {CARD_AVATARS.map((a) => (
-                <i key={a} style={{ backgroundImage: `url(${a})` }} />
-              ))}
-              <i className="plus">+</i>
-            </span>
-            <h4>
-              Data, AI &amp;
-              <br />
-              App Engineering.
-            </h4>
-            <p>
-              ETL, BI &amp; IT Staff
-              <br />
-              Augmentation.
-            </p>
+          <div className="card cardR">
+            <div
+              className="float card"
+              style={{
+                position: "absolute",
+                inset: 0,
+                boxShadow: "none",
+                background: "transparent",
+              }}
+            >
+              <span className="stack" aria-hidden="true">
+                {HERO_DATA.cardAvatars.map((a) => (
+                  <i key={a} style={{ backgroundImage: `url(${a})` }} />
+                ))}
+                <i className="plus">+</i>
+              </span>
+              <h4>
+                {HERO_DATA.rightCard.titleLines[0]}
+                <br />
+                {HERO_DATA.rightCard.titleLines[1]}
+              </h4>
+              <p>
+                {HERO_DATA.rightCard.subtitleLines[0]}
+                <br />
+                {HERO_DATA.rightCard.subtitleLines[1]}
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div className="abs badge" aria-hidden="true">
-          <svg className="orb" viewBox="0 0 90 90">
-            <defs>
+          <div className="abs badge" aria-hidden="true">
+            <svg className="orb" viewBox="0 0 90 90">
+              <defs>
+                <path
+                  id="oh-circ"
+                  d="M45 45m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"
+                />
+              </defs>
+              <text>
+                <textPath href="#oh-circ" startOffset="0" textLength="222">
+                  {HERO_DATA.badgeText}
+                </textPath>
+              </text>
+            </svg>
+            <svg className="star" viewBox="-15 -15 30 30">
               <path
-                id="oh-circ"
-                d="M45 45m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"
+                d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z"
+                fill="var(--palette-primary)"
               />
-            </defs>
-            <text>
-              <textPath href="#oh-circ" startOffset="0" textLength="222">
-                BLACKROCK TECH LLC • LANSDALE PA —
-              </textPath>
-            </text>
-          </svg>
-          <svg className="star" viewBox="-15 -15 30 30">
+            </svg>
+          </div>
+
+          <span className="abs tl-line corner" />
+          <p className="abs trusted corner">
+            {HERO_DATA.bottomLeftLine1}
+            <br />
+            {HERO_DATA.bottomLeftLine2}
+          </p>
+          <div className="abs avs" aria-hidden="true">
+            {HERO_DATA.trustAvatars.map((a) => (
+              <i key={a} style={{ backgroundImage: `url(${a})` }} />
+            ))}
+            <i className="plus">+</i>
+          </div>
+
+          <svg
+            className="abs br-star"
+            viewBox="-11 -12 22 24"
+            aria-hidden="true"
+          >
             <path
-              d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z"
+              d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z"
               fill="var(--palette-primary)"
             />
           </svg>
+          <span className="abs br-line corner" />
+          <p className="abs calm corner">
+            {HERO_DATA.bottomRightLine1}
+            <br />
+            {HERO_DATA.bottomRightLine2}
+          </p>
         </div>
-
-        <span className="abs tl-line corner" />
-        <p className="abs trusted corner">
-          11–50 Specialists
-          <br />
-          US &amp; India Delivery Hubs
-        </p>
-        <div className="abs avs" aria-hidden="true">
-          {TRUST_AVATARS.map((a) => (
-            <i key={a} style={{ backgroundImage: `url(${a})` }} />
-          ))}
-          <i className="plus">+</i>
-        </div>
-
-        <svg
-          className="abs br-star"
-          viewBox="-11 -12 22 24"
-          aria-hidden="true"
-        >
-          <path
-            d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z"
-            fill="var(--palette-primary)"
-          />
-        </svg>
-        <span className="abs br-line corner" />
-        <p className="abs calm corner">
-          Trust &amp; Transparency.
-          <br />
-          Built to Scale.
-        </p>
-      </div>
       </div>
     </section>
   );

@@ -32,11 +32,11 @@ export function CareerSection() {
                   id="career-heading"
                   className="font-display text-[clamp(32px,4.6vw,64px)] leading-[1.02] tracking-[-0.035em] text-on-forest text-balance"
                 >
-                  Build{" "}
+                  {CAREER_DATA.headlinePrimary}{" "}
                   <span className="font-serif italic font-normal text-lime">
-                    with
+                    {CAREER_DATA.headlineAccent}
                   </span>{" "}
-                  us.
+                  {CAREER_DATA.headlineSuffix}
                 </h2>
               </RevealUp>
 
@@ -47,7 +47,6 @@ export function CareerSection() {
               </RevealUp>
             </div>
 
-            {/* 4 Clean Open Role Rows with Left-to-Right Lime Sweep */}
             <RevealUp delay={0.12} y={20}>
               <div className="border-t border-b border-outline-dark divide-y divide-outline-dark">
                 {CAREER_DATA.roles.map((role) => (

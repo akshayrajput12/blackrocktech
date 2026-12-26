@@ -4,12 +4,16 @@ import * as React from "react";
 import Link from "next/link";
 import {
   BarChart3,
+  Briefcase,
   Building2,
   CloudCog,
   Code2,
+  Database,
+  FileCode2,
   Palette,
   ShieldCheck,
   Smartphone,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import type { ServiceDetailItem } from "@/types/service";
@@ -24,6 +28,11 @@ interface ServiceDetailRelatedSectionProps {
 }
 
 const SERVICE_ICON_MAP: Record<string, LucideIcon> = {
+  staffing: Users,
+  "consulting-managed-services": Briefcase,
+  "clinical-data-management": Database,
+  "sas-programming": FileCode2,
+  biostatistics: BarChart3,
   "full-stack": Code2,
   "ui-ux-design": Palette,
   "data-science-ai": BarChart3,

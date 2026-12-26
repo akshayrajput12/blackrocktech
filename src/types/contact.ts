@@ -1,16 +1,17 @@
-import type { AssetItem } from "@/types/site";
+import type { AssetItem, Office } from "@/types/site";
 
 export interface ContactPhoneLine {
   region: string;
   numbers: string;
 }
 
-export interface ContactOfficeItem {
-  number: string;
-  region: string;
-  city: string;
-  address: string;
-  phone: string;
+export interface ContactFormFieldConfig {
+  key: "name" | "email" | "phone" | "company";
+  label: string;
+  type: string;
+  placeholder: string;
+  required?: boolean;
+  extraClass?: string;
 }
 
 export interface ContactPageData {
@@ -32,6 +33,10 @@ export interface ContactPageData {
   form: {
     eyebrow: string;
     heading: string;
+    fields: ContactFormFieldConfig[];
+    serviceLabel: string;
+    messageLabel: string;
+    messagePlaceholder: string;
     services: string[];
     footerNote: string;
     submitLabel: string;
@@ -39,7 +44,8 @@ export interface ContactPageData {
   offices: {
     eyebrow: string;
     heading: string;
-    items: ContactOfficeItem[];
+    description: string;
+    items: Office[];
   };
   careersBanner: {
     eyebrow: string;

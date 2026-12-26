@@ -7,13 +7,14 @@ import { ServicesAccordionSection } from "@/components/home/ServicesAccordionSec
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { PartnerBioClinPharmSection } from "@/components/home/PartnerBioClinPharmSection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { CareerSection } from "@/components/home/CareerSection";
+import { ClientsQuadrantSection } from "@/components/home/ClientsQuadrantSection";
+import { LeadershipStripSection } from "@/components/home/LeadershipStripSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
 /**
- * Composes all homepage sections in exact Light <-> Dark alternating sequence.
+ * Composes all homepage sections in alternating Light <-> Dark sequence,
+ * fed exclusively from TypeScript data files.
  */
 export function Home() {
   return (
@@ -27,9 +28,9 @@ export function Home() {
       <WhyChooseSection />
       <ProcessSection />
       <PartnerBioClinPharmSection />
-      <TestimonialsSection />
+      <ClientsQuadrantSection />
+      <LeadershipStripSection />
       <ContactSection />
-      <CareerSection />
       <FinalCtaSection />
     </>
   );

@@ -15,13 +15,12 @@ import { RevealUp } from "@/components/global/MotionPrimitives";
 import { useSmoothScroll } from "@/components/global/SmoothScrollProvider";
 import { PARTNER_BIOCLINPHARM_DATA } from "@/data/home";
 
-/**
- * Home section spotlighting BlackRock Tech's strategic alliance with BioClinPharm,
- * featuring a Creation-of-Adam-inspired reaching-hands centerpiece, central interactive
- * alliance seal, and detailed partnership modal.
- */
 const emptySubscribe = () => () => {};
 
+/**
+ * Home section spotlighting BlackRock Tech's strategic alliance with BioClinPharm,
+ * including external "Visit BioClinPharm ↗" links in both the section and modal.
+ */
 export function PartnerBioClinPharmSection() {
   const [isPopupOpen, setIsPopupOpen] = React.useState(false);
   const mounted = React.useSyncExternalStore(
@@ -83,7 +82,6 @@ export function PartnerBioClinPharmSection() {
       aria-labelledby="partnership-heading"
       className="relative overflow-hidden bg-surface-dark text-on-forest border-y border-outline-dark py-16 sm:py-20 lg:py-24"
     >
-      {/* Subtle ambient lime glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[420px]"
@@ -101,9 +99,9 @@ export function PartnerBioClinPharmSection() {
               id="partnership-heading"
               className="font-display text-[clamp(32px,4.8vw,64px)] leading-[1.02] tracking-[-0.035em] text-on-forest text-balance"
             >
-              Now partnered with{" "}
+              {PARTNER_BIOCLINPHARM_DATA.headlinePrimary}{" "}
               <span className="font-serif italic font-normal text-lime">
-                BioClinPharm.
+                {PARTNER_BIOCLINPHARM_DATA.headlineAccent}
               </span>
             </h2>
           </RevealUp>
@@ -120,7 +118,6 @@ export function PartnerBioClinPharmSection() {
           ref={stageRef}
           className="relative mx-auto mt-6 sm:mt-8 mb-6 sm:mb-8 flex items-center justify-center min-h-[130px] sm:min-h-[175px] lg:min-h-[210px] max-w-5xl select-none"
         >
-          {/* Left Reaching Hand */}
           <motion.div
             style={mounted && !shouldReduceMotion ? { x: leftHandX } : undefined}
             className="w-[46%] sm:w-[44%] -mr-7 sm:-mr-11 will-change-transform"
@@ -135,15 +132,13 @@ export function PartnerBioClinPharmSection() {
             />
           </motion.div>
 
-          {/* Central Scalloped Alliance Seal */}
           <motion.button
             type="button"
             onClick={openModal}
             style={mounted && !shouldReduceMotion ? { scale: sealScale } : undefined}
-            aria-label="Open BlackRock Tech and BioClinPharm partnership details"
+            aria-label={`Open BlackRock Tech and ${PARTNER_BIOCLINPHARM_DATA.partnerName} partnership details`}
             className="group relative z-20 flex h-24 w-24 sm:h-32 sm:w-32 shrink-0 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-4 focus-visible:ring-offset-surface-dark"
           >
-            {/* Outer rotating seal ring */}
             <span
               aria-hidden="true"
               className="absolute inset-0 rounded-full border border-lime/40 bg-forest/90 shadow-[0_0_40px_-8px_rgba(217,249,157,0.45)] transition-all duration-state-change group-hover:scale-105 group-hover:border-lime group-hover:shadow-[0_0_56px_-4px_rgba(217,249,157,0.65)]"
@@ -161,18 +156,16 @@ export function PartnerBioClinPharmSection() {
               </defs>
               <text className="fill-lime/80 font-mono text-[8.3px] tracking-[0.22em] uppercase">
                 <textPath href="#alliance-seal-ring" startOffset="0%">
-                  BLACKROCK TECH × BIOCLINPHARM • ALLIANCE •
+                  {PARTNER_BIOCLINPHARM_DATA.badge.toUpperCase()} • ALLIANCE •
                 </textPath>
               </text>
             </svg>
 
-            {/* Inner glowing core */}
             <span className="relative flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-gradient-to-br from-lime via-lime-bright to-emerald-glow text-on-lime shadow-inner transition-transform duration-state-change group-hover:scale-110">
               <Handshake className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.85} aria-hidden="true" />
             </span>
           </motion.button>
 
-          {/* Right Reaching Hand */}
           <motion.div
             style={mounted && !shouldReduceMotion ? { x: rightHandX } : undefined}
             className="w-[46%] sm:w-[44%] -ml-7 sm:-ml-11 will-change-transform"
@@ -207,7 +200,7 @@ export function PartnerBioClinPharmSection() {
           </div>
         </RevealUp>
 
-        {/* Centered Action Buttons */}
+        {/* Centered Action Buttons (including external Partner Link) */}
         <RevealUp delay={0.12} y={14}>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
@@ -226,6 +219,15 @@ export function PartnerBioClinPharmSection() {
               <span>{PARTNER_BIOCLINPHARM_DATA.visitServicesCta}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
+
+            <a
+              href={PARTNER_BIOCLINPHARM_DATA.partnerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 h-12 rounded-full border border-lime/45 bg-forest/80 text-lime px-7 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-lime hover:text-on-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark motion-reduce:transition-none"
+            >
+              <span>{PARTNER_BIOCLINPHARM_DATA.visitPartnerCta}</span>
+            </a>
           </div>
         </RevealUp>
       </PageContainer>
@@ -263,7 +265,6 @@ export function PartnerBioClinPharmSection() {
               onClick={(event) => event.stopPropagation()}
               className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-lg bg-surface text-on-surface border border-outline shadow-2xl"
             >
-              {/* Modal Top Bar */}
               <div className="bg-forest text-on-forest px-6 sm:px-8 py-6 flex items-start justify-between gap-4 border-b border-outline-dark">
                 <div className="flex flex-col gap-2">
                   <span className="inline-flex w-fit items-center gap-2 rounded-full bg-lime text-on-lime px-3.5 py-1 font-label text-label-sm uppercase tracking-wider">
@@ -288,7 +289,6 @@ export function PartnerBioClinPharmSection() {
                 </button>
               </div>
 
-              {/* Modal Body */}
               <div className="p-6 sm:p-8 flex flex-col gap-6">
                 <p className="font-body text-body-lg text-secondary-text text-pretty">
                   {PARTNER_BIOCLINPHARM_DATA.modal.subtitle}
@@ -297,7 +297,7 @@ export function PartnerBioClinPharmSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div className="rounded-md bg-surface-alt border border-outline p-5 flex flex-col gap-3">
                     <span className="font-label text-label-sm uppercase tracking-wider text-primary">
-                      BlackRock Tech Core
+                      {PARTNER_BIOCLINPHARM_DATA.modal.blackrockTitle}
                     </span>
                     <ul className="flex flex-col gap-2.5">
                       {PARTNER_BIOCLINPHARM_DATA.modal.blackrockPillars.map(
@@ -319,7 +319,7 @@ export function PartnerBioClinPharmSection() {
 
                   <div className="rounded-md bg-lime/35 border border-outline p-5 flex flex-col gap-3">
                     <span className="font-label text-label-sm uppercase tracking-wider text-primary">
-                      BioClinPharm Alliance
+                      {PARTNER_BIOCLINPHARM_DATA.modal.bioclinpharmTitle}
                     </span>
                     <ul className="flex flex-col gap-2.5">
                       {PARTNER_BIOCLINPHARM_DATA.modal.bioclinpharmPillars.map(
@@ -340,12 +340,19 @@ export function PartnerBioClinPharmSection() {
                   </div>
                 </div>
 
-                {/* Modal Footer */}
                 <div className="pt-4 border-t border-outline flex flex-wrap items-center justify-between gap-4">
                   <span className="font-label text-label-sm text-secondary-text">
                     {PARTNER_BIOCLINPHARM_DATA.modal.footerNote}
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={PARTNER_BIOCLINPHARM_DATA.modal.partnerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 h-11 rounded-full border border-primary/35 bg-lime/40 px-5 font-label text-label-sm uppercase tracking-wider text-on-lime transition-colors duration-state-change hover:bg-lime motion-reduce:transition-none"
+                    >
+                      <span>{PARTNER_BIOCLINPHARM_DATA.modal.visitPartnerAction}</span>
+                    </a>
                     <Link
                       href="/services/enterprise-tech-and-clinical-systems"
                       onClick={closeModal}

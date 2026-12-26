@@ -94,6 +94,18 @@ export function AboutCollaborationSection() {
                       >
                         {partner.description}
                       </p>
+                      {partner.externalLink && (
+                        <div>
+                          <a
+                            href={partner.externalLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full border border-lime/45 bg-surface-dark/60 px-5 py-2 font-label text-label-sm text-lime transition-colors hover:bg-lime hover:text-on-lime"
+                          >
+                            <span>{partner.externalLink.label}</span>
+                          </a>
+                        </div>
+                      )}
                     </div>
 
                     <div

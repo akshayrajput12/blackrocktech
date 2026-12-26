@@ -27,10 +27,10 @@ const TEXT_FIELDS: Array<{
   required?: boolean;
   extraClass?: string;
 }> = [
-  { key: "fullName", label: "Full name", type: "text", placeholder: "Dr. Aarav Nair", required: true },
-  { key: "email", label: "Email", type: "email", placeholder: "aarav.nair@domain.com", required: true },
-  { key: "phone", label: "Phone", type: "tel", placeholder: "+91 90000 00000", extraClass: "tabular-nums" },
-  { key: "experience", label: "Years of experience", type: "text", placeholder: "e.g., 4 years in SDTM / SAS" },
+  { key: "fullName", label: "Full name", type: "text", placeholder: "Your full name", required: true },
+  { key: "email", label: "Email", type: "email", placeholder: "name@company.com", required: true },
+  { key: "phone", label: "Phone", type: "tel", placeholder: "+1 or +91 phone number", extraClass: "tabular-nums" },
+  { key: "experience", label: "Years of experience", type: "text", placeholder: "e.g., 4 years in CDISC / Cloud" },
 ];
 
 const INITIAL_FORM_STATE: ApplicationFormState = {

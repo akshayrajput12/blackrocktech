@@ -1,4 +1,5 @@
 import { SITE_ASSETS } from "@/data/assets";
+import { CONFIRMED_LEADERS, OFFICES, PARTNER } from "@/data/site";
 import type {
   AboutCapabilityItem,
   AboutLeaderItem,
@@ -7,44 +8,43 @@ import type {
   AboutTeamDisciplineItem,
   AboutValueItem,
   CollaborationPartnerCard,
-  OfficeRowItem,
 } from "@/types/about-career";
 
 export const ABOUT_HERO_DATA = {
   eyebrow: "• About BlackRock Tech",
-  collaboration: "Now partnered with BioClinPharm",
-  headlinePrimary: "Software engineering,",
-  headlineSecondary: "UI/UX & applied data science.",
+  collaboration: `Now partnered with ${PARTNER.name}`,
+  headlinePrimary: "Staffing, biometrics,",
+  headlineSecondary: "cloud & applied AI.",
   description:
-    "BlackRock Tech designs and builds full-stack web platforms, modular design systems, cloud infrastructure, and machine learning pipelines—now strategically partnered with BioClinPharm to accelerate digital delivery across enterprise and regulated domains.",
+    `BlackRock Tech delivers Clinical & IT Staffing, FSP Consulting / Managed Services, Clinical Data Management (CDM), SAS Programming, Biostatistics, and modern full-stack & cloud engineering—strategically partnered with ${PARTNER.name}.`,
   primaryCta: { label: "Our partnership", href: "#who-we-are" },
-  secondaryCta: { label: "Leadership & teams", href: "#leaders" },
+  secondaryCta: { label: "Leadership", href: "#leadership" },
   panels: [
     {
       number: "01",
-      title: "Full-stack systems",
-      tag: "Next.js · Python · APIs",
-      staggered: false,
-      asset: SITE_ASSETS.fullstackStudio,
-    },
-    {
-      number: "02",
-      title: "UI/UX design craft",
-      tag: "Design Systems & Motion",
-      staggered: true,
-      asset: SITE_ASSETS.uiuxDesignSystems,
-    },
-    {
-      number: "03",
-      title: "Product engineering",
-      tag: "US & India Studios",
+      title: "Staffing & FSP pods",
+      tag: "Clinical + IT · SLA",
       staggered: false,
       asset: SITE_ASSETS.techStudioTeam,
     },
     {
+      number: "02",
+      title: "CDM, SAS & Biostatistics",
+      tag: "SDTM · ADaM · Define-XML",
+      staggered: true,
+      asset: SITE_ASSETS.reelCdiscMatrix,
+    },
+    {
+      number: "03",
+      title: "Full-stack & UI/UX",
+      tag: "Next.js · Design Tokens",
+      staggered: false,
+      asset: SITE_ASSETS.fullstackStudio,
+    },
+    {
       number: "04",
-      title: "Data science & AI",
-      tag: "MLOps & Analytics",
+      title: "Data science & cloud",
+      tag: "AWS · Azure · AI",
       staggered: true,
       asset: SITE_ASSETS.heroDna,
     },
@@ -55,35 +55,39 @@ export const ABOUT_MISSION_DATA = {
   eyebrow: "• Shared mission",
   badge: "BlackRock Tech Studio",
   statement:
-    "We unite full-stack software engineering, human-centered UI/UX design, and applied data science to help ambitious organizations launch fast, resilient, scalable digital products from zero-to-one prototypes through enterprise cloud deployment.",
+    "We unite vetted Clinical & IT Staffing, SLA-backed FSP Managed Services, CDISC-compliant biometrics, and modern cloud software engineering so life sciences and enterprise teams deliver faster with full regulatory and technical rigor.",
 };
 
 export const ABOUT_COLLABORATION_DATA = {
   eyebrow: "• Who we are & partnership",
-  headlinePrimary: "Built for modern software.",
-  headlineSecondary: "Now partnered with BioClinPharm.",
+  headlinePrimary: "Built for clinical & tech scale.",
+  headlineSecondary: `Now partnered with ${PARTNER.name}.`,
   badge: "Strategic Life Sciences Alliance",
   partners: [
     {
       number: "01 · Core Company",
-      roleLabel: "Full-Stack, UI/UX & Data Science",
-      statusPill: "Primary engineering firm",
+      roleLabel: "Staffing, Consulting, Biometrics & Engineering",
+      statusPill: "Primary consulting & engineering firm",
       name: "BLACKROCK TECH",
       description:
-        "A software, UI/UX design, and data science company delivering custom web/mobile applications, design systems, cloud infrastructure, automated QA, and predictive AI pipelines.",
-      footerLeft: "Software · UI/UX · Cloud · AI",
-      footerRight: "TypeScript · Python · Figma",
+        "A US-based consulting, staffing, and engineering company delivering Clinical & IT Staffing, FSP Managed Services, CDM, SAS Programming, Biostatistics, Full-Stack Software, UI/UX, and Cloud DevOps.",
+      footerLeft: "Staffing · FSP · Biometrics · Cloud",
+      footerRight: "CDISC · AWS · TypeScript",
       variant: "surfaceAlt",
     },
     {
       number: "02 · Strategic Partner",
       roleLabel: "Clinical Research & Regulatory Partner",
-      statusPill: "Now partnered with BioClinPharm",
-      name: "BioClinPharm",
+      statusPill: `Now partnered with ${PARTNER.name}`,
+      name: PARTNER.name,
       description:
-        "Our strategic Clinical Research Organization (CRO) partner. Together, BlackRock Tech and BioClinPharm deliver modernized digital portals, EDC analytics UX, and regulated data workflows.",
+        `Our strategic Clinical Research Organization (CRO) partner. Together, BlackRock Tech and ${PARTNER.name} deliver end-to-end CDM, SAS programming, biostatistics, clinical trial portals, and regulated data workflows.`,
       footerLeft: "Strategic domain partnership",
       footerRight: "Clinical Data · CRO · Compliance",
+      externalLink: {
+        label: PARTNER.visitLabel,
+        href: PARTNER.url,
+      },
       variant: "forest",
     },
   ] satisfies CollaborationPartnerCard[],
@@ -91,27 +95,31 @@ export const ABOUT_COLLABORATION_DATA = {
 
 export const ABOUT_VALUES_DATA = {
   eyebrow: "• Core values",
-  headline: "Principles that guide every release.",
+  headline: "Principles that guide every engagement.",
   items: [
     {
       number: "(01)",
-      title: "Engineering Rigor",
-      description: "Clean, maintainable codebases backed by strict type safety and tests.",
+      title: "Talent Rigor",
+      description:
+        "Practitioner-vetted clinical biometrics and IT specialists ready for immediate study and sprint impact.",
     },
     {
       number: "(02)",
-      title: "Design Clarity",
-      description: "Accessible UI/UX systems shaped by real user workflows and typography.",
+      title: "CDISC & Code Precision",
+      description:
+        "Submission-grade SDTM/ADaM, TLFs, and Define-XML paired with clean, tested software systems.",
     },
     {
       number: "(03)",
-      title: "Data Precision",
-      description: "Observable data pipelines, AI workflows, and measurable performance.",
+      title: "SLA Transparency",
+      description:
+        "FSP managed delivery grounded in clear RACI ownership, cycle-time metrics, and QBR governance.",
     },
     {
       number: "(04)",
       title: "Partnership",
-      description: "Transparent co-delivery with clients and domain partners like BioClinPharm.",
+      description:
+        `Seamless co-delivery with clients and strategic domain partners like ${PARTNER.name}.`,
       highlighted: true,
     },
   ] satisfies AboutValueItem[],
@@ -119,193 +127,152 @@ export const ABOUT_VALUES_DATA = {
 
 export const ABOUT_CAPABILITIES_DATA = {
   eyebrow: "• Why choose BlackRock Tech",
-  headlinePrimary: "Engineering depth paired with",
-  headlineSecondary: "high-craft UI/UX execution.",
+  headlinePrimary: "Biometrics & staffing depth paired with",
+  headlineSecondary: "modern cloud & software execution.",
   leadAsset: SITE_ASSETS.uiuxDesignSystems,
   pipelineAsset: SITE_ASSETS.clinicalPipeline,
   expertTeam: {
     number: "01 · Multidisciplinary",
-    tag: "Design + Code + AI",
-    title: "Integrated Product Squads",
+    tag: "Clinical + IT",
+    title: "Integrated Delivery Pods",
     description:
-      "Senior full-stack developers, UI/UX product designers, data scientists, and DevOps architects collaborating seamlessly from discovery to launch.",
+      "Clinical data managers, SAS programmers, biostatisticians, full-stack engineers, and cloud architects collaborating seamlessly across US and India hubs.",
   } satisfies AboutCapabilityItem,
   qualityAssurance: {
-    number: "02 · Reliability",
-    tag: "Automated QA",
-    title: "Production Quality Gates",
+    number: "02 · Compliance",
+    tag: "QC & QA Gates",
+    title: "Submission & Production Rigor",
     description:
-      "End-to-end automated testing, accessibility checks, and continuous CI/CD hardening on every merge.",
+      "Double-programmed SAS QC, Pinnacle 21 validation, automated Playwright suites, and CI/CD hardening.",
     variant: "surfaceAlt",
   } satisfies AboutCapabilityItem,
   globalReach: {
     number: "03 · Footprint",
-    tag: "US & India",
+    tag: "USA & India",
     title: "Global Delivery",
-    description: "Serving enterprise and startup clients across the US and India.",
+    description:
+      "Coordinated teams across Lansdale PA, Devon PA, Cincinnati OH, Bengaluru, and Hyderabad.",
     variant: "lime",
   } satisfies AboutCapabilityItem,
   innovation: {
     number: "04 · Strategic Alliance",
-    tag: "Tech × BioClinPharm",
-    title: "Full-Stack + Regulated Domain Reach",
+    tag: `Tech × ${PARTNER.name}`,
+    title: "Clinical Biometrics + Cloud Reach",
     description:
-      "Rapid SaaS, cloud, and AI product delivery extended into clinical and healthcare environments through our partnership with BioClinPharm.",
+      `Rapid staffing, FSP biometrics, and regulated life-sciences software modernization delivered through our alliance with ${PARTNER.name}.`,
   } satisfies AboutCapabilityItem,
 };
 
 export const ABOUT_LEADERS_DATA = {
   eyebrow: "• Leadership",
-  headline: "Practice leaders.",
-  caption: "Engineering, design & data leadership — names to be added",
-  items: [
-    {
-      role: "Full-Stack Engineering Lead",
-      nameStatus: "Name to be added",
-      bio: "Architects scalable TypeScript, Next.js, Python APIs, and distributed cloud applications.",
-    },
-    {
-      role: "UI/UX & Design Systems Lead",
-      nameStatus: "Name to be added",
-      bio: "Directs user research, interactive motion choreography, and accessible Figma design systems.",
-    },
-    {
-      role: "Data Science & AI Lead",
-      nameStatus: "Name to be added",
-      bio: "Builds predictive machine learning workflows, ETL pipelines, and real-time analytics dashboards.",
-    },
-    {
-      role: "Cloud, QA & Partner Delivery Lead",
-      nameStatus: "Name to be added",
-      bio: "Oversees DevOps automation, security compliance, and joint BioClinPharm digital programs.",
-    },
-  ] satisfies AboutLeaderItem[],
+  headline: "Executive leadership.",
+  caption: "Confirmed leadership team",
+  items: CONFIRMED_LEADERS satisfies AboutLeaderItem[],
 };
 
 export const ABOUT_TEAMS_DATA = {
-  eyebrow: "• Functional teams",
-  headline: "Eight engineering & design disciplines.",
-  caption: "All team member names to be added",
+  eyebrow: "• Functional practices",
+  headline: "Specialized delivery disciplines.",
+  caption: "Clinical biometrics, staffing, FSP & software engineering practices",
   items: [
     {
       number: "01",
-      badge: "Frontend",
-      title: "Next.js & React Engineering",
-      nameStatus: "Name to be added",
+      badge: "Staffing",
+      title: "Clinical & IT Staffing",
+      focus: "Contract, Contract-to-Hire & Direct-Hire placements across US and India.",
     },
     {
       number: "02",
-      badge: "Backend",
-      title: "API & Distributed Systems",
-      nameStatus: "Name to be added",
+      badge: "Consulting",
+      title: "FSP & Managed Services",
+      focus: "Dedicated functional pods governed by SLAs, RACI matrices & QBRs.",
     },
     {
       number: "03",
-      badge: "Design",
-      title: "UI/UX & Design Systems",
-      nameStatus: "Name to be added",
+      badge: "CDM",
+      title: "Clinical Data Management",
+      focus: "EDC build, eCRF/CDASH design, data cleaning, SAE reconciliation & DB lock.",
     },
     {
       number: "04",
-      badge: "AI / ML",
-      title: "Data Science & Analytics",
-      nameStatus: "Name to be added",
+      badge: "SAS",
+      title: "SAS Programming",
+      focus: "CDISC SDTM & ADaM datasets, TLFs, Define-XML & Pinnacle 21 checks.",
     },
     {
       number: "05",
-      badge: "Mobile",
-      title: "iOS, Android & Cross-Platform",
-      nameStatus: "Name to be added",
+      badge: "Stats",
+      title: "Biostatistics",
+      focus: "Study design, sample size, SAP authoring, estimands & regulatory defense.",
     },
     {
       number: "06",
-      badge: "Infra",
-      title: "Cloud & DevOps Automation",
-      nameStatus: "Name to be added",
+      badge: "Software",
+      title: "Full-Stack & UI/UX Systems",
+      focus: "Next.js, TypeScript, Figma design tokens, mobile & accessible portals.",
     },
     {
       number: "07",
-      badge: "Quality",
-      title: "Automated QA & Security",
-      nameStatus: "Name to be added",
+      badge: "Cloud & AI",
+      title: "Cloud DevOps & Data Science",
+      focus: "AWS, Azure, Kubernetes, Terraform, ETL warehouses & applied ML.",
     },
     {
       number: "08",
-      badge: "Partner",
-      title: "BioClinPharm Solutions",
-      nameStatus: "Name to be added",
+      badge: "Quality",
+      title: "QA Automation & Security",
+      focus: "Playwright E2E, OWASP hardening & 21 CFR Part 11-aware controls.",
     },
   ] satisfies AboutTeamDisciplineItem[],
 };
 
 export const ABOUT_PROCESS_REEL_DATA = {
   eyebrow: "• Delivery workflow",
-  headline: "Five-step engineering delivery.",
+  headline: "Five-step clinical & engineering delivery.",
   steps: [
     {
       number: "01",
-      title: "Discovery & Architecture",
-      description: "Product scoping, technical specs, and scalable system blueprints.",
+      title: "Discovery & Scoping",
+      description:
+        "Define staffing matrices, FSP SLAs, protocol biometrics scope, or technical blueprints.",
     },
     {
       number: "02",
-      title: "UI/UX & Prototyping",
-      description: "Design tokens, component libraries, and interactive user journeys.",
+      title: "Pod & Spec Setup",
+      description:
+        "Onboard vetted talent, configure EDC/CDASH specs, SAPs, or UI/UX design tokens.",
     },
     {
       number: "03",
-      title: "Full-Stack & AI Build",
-      description: "Agile frontend, backend API, and machine learning implementation.",
+      title: "Execution & Programming",
+      description:
+        "Deliver data cleaning, CDISC SDTM/ADaM & TLFs, or agile full-stack & cloud builds.",
     },
     {
       number: "04",
-      title: "QA & Hardening",
-      description: "Automated E2E verification, security testing, and accessibility checks.",
+      title: "QC, Pinnacle 21 & QA",
+      description:
+        "Run independent double programming, Define-XML validation, and automated E2E suites.",
     },
     {
       number: "05",
-      title: "Cloud Launch & Scale",
-      description: "Zero-downtime deployment, telemetry monitoring, and continuous growth.",
+      title: "Lock, Submit & Scale",
+      description:
+        "Complete DB lock, regulatory submission packages, cloud rollouts & SLA governance.",
     },
   ] satisfies AboutProcessStepItem[],
 };
 
 export const GLOBAL_OFFICE_ROWS_DATA = {
   eyebrow: "• Global offices",
-  headline: "India and United States locations.",
-  offices: [
-    {
-      timezone: "IST",
-      city: "Bangalore",
-      address:
-        "#11, Bhannergerghatta road, Bangalore, Karnataka, India Pincode-560076",
-      phone: "+91-9182665924",
-    },
-    {
-      timezone: "IST",
-      city: "Hyderabad",
-      address:
-        "Flat - 14, Block-B, Maheshwari Towers, Prem Nagar Rd, Shyam Rao Nagar, Banjara Hills, Hyderabad, Telangana",
-      phone: "+91-9390281309",
-    },
-    {
-      timezone: "EST",
-      city: "Devon, PA",
-      address: "332 Sugartown Road, Devon, Pennsylvania, 19333",
-      phone: "USA +1 (484) 630-1569",
-    },
-    {
-      timezone: "EST",
-      city: "Cincinnati, OH",
-      address: "Riddle Road, Cincinnati, Ohio, 45220",
-      phone: "USA +1 (484) 630-1569",
-    },
-  ] satisfies OfficeRowItem[],
+  headline: "United States and India locations.",
+  directionsLabel: "Get directions",
+  offices: OFFICES,
 };
 
 export const ABOUT_CTA_DATA = {
-  collaboration: "BlackRock Tech · Now partnered with BioClinPharm",
-  headline: "Ready to engineer your next digital platform?",
+  collaboration: `BlackRock Tech · Now partnered with ${PARTNER.name}`,
+  headline: "Ready to scale your clinical or technology program?",
   buttonLabel: "Start an enquiry",
   buttonHref: "/contact",
 };

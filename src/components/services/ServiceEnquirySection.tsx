@@ -4,6 +4,12 @@ import * as React from "react";
 import { CheckCircle2 } from "lucide-react";
 import { SERVICE_ENQUIRY_DATA, SERVICES_DETAIL_DATA } from "@/data/services";
 import {
+  BRAND_CONFIG,
+  OFFICES,
+  getOfficeAddressString,
+  getRegionPhoneSummary,
+} from "@/data/site";
+import {
   MagneticWrap,
   NorthEastArrow,
   RevealUp,
@@ -24,12 +30,14 @@ interface ServiceEnquirySectionProps {
   onSelectService: (value: string) => void;
 }
 
+const PHONE_SUMMARY = getRegionPhoneSummary();
+
 export function ServiceEnquirySection({
   eyebrow = SERVICE_ENQUIRY_DATA.eyebrow,
   headlinePrimary = SERVICE_ENQUIRY_DATA.headlinePrimary,
   headlineSecondary = SERVICE_ENQUIRY_DATA.headlineSecondary,
   description = SERVICE_ENQUIRY_DATA.description,
-  messagePlaceholder = "Share your study phase, service scope, or regulatory timeline",
+  messagePlaceholder = "Share your study phase, staffing need, or software timeline",
   selectedService,
   onSelectService,
 }: ServiceEnquirySectionProps) {
@@ -84,23 +92,24 @@ export function ServiceEnquirySection({
                   <span>
                     Email:{" "}
                     <a
-                      href={`mailto:${SERVICE_ENQUIRY_DATA.email}`}
+                      href={`mailto:${BRAND_CONFIG.contactEmail}`}
                       className="font-medium underline underline-offset-4 hover:text-primary transition-colors duration-state-change"
                     >
-                      {SERVICE_ENQUIRY_DATA.email}
+                      {BRAND_CONFIG.contactEmail}
                     </a>
                   </span>
+                  <span className="tabular-nums">USA: {PHONE_SUMMARY.usa}</span>
                   <span className="tabular-nums">
-                    {SERVICE_ENQUIRY_DATA.indiaPhones}
-                  </span>
-                  <span className="tabular-nums">
-                    {SERVICE_ENQUIRY_DATA.usaPhone}
+                    India: {PHONE_SUMMARY.india}
                   </span>
                 </div>
                 <div className="pt-4 border-t border-outline flex flex-col gap-2 font-body text-label-sm text-secondary-text">
-                  {SERVICE_ENQUIRY_DATA.offices.map((office) => (
-                    <span key={office} className="text-pretty">
-                      {office}
+                  {OFFICES.map((office) => (
+                    <span key={office.id} className="text-pretty">
+                      <strong className="font-medium text-on-surface">
+                        {office.isHQ ? `${office.label} (HQ)` : office.label}:
+                      </strong>{" "}
+                      {getOfficeAddressString(office)}
                     </span>
                   ))}
                 </div>
@@ -172,7 +181,7 @@ export function ServiceEnquirySection({
                         setSubmitted(false);
                         setPhone(e.target.value);
                       }}
-                      placeholder="+91 or +1 phone number"
+                      placeholder="+1 or +91 phone number"
                     />
                   </div>
 
@@ -249,7 +258,7 @@ export function ServiceEnquirySection({
                     />
                     <span>
                       Thank you, {name}. Your enquiry for {selectedService} has
-                      been received. Our clinical team will respond via {email}.
+                      been received. Our team will respond via {email}.
                     </span>
                   </div>
                 )}

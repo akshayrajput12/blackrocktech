@@ -2,100 +2,65 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { BRAND_CONFIG, FOOTER_COLUMNS } from "@/data/site";
+import {
+  BRAND_CONFIG,
+  FOOTER_COLUMNS,
+  FOOTER_CONFIG,
+  FOOTER_SIDE_LINKS,
+  FOOTER_SOCIALS,
+} from "@/data/site";
 import PushpinTearFooter from "@/components/ui/pushpin-tear-footer";
 
 /**
  * Global Pushpin Tear Footer styled in BlackRock Tech's deep forest & warm paper
- * palette, wired to live site navigation, Lansdale PA HQ details, and contact links.
+ * palette, wired exclusively from `@/data/site`.
  */
 export function Footer() {
   return (
     <PushpinTearFooter
-      brand="blackrock."
-      name="BlackRock Tech LLC"
+      brand={FOOTER_CONFIG.brand}
+      name={FOOTER_CONFIG.name}
       logo={
         <Image
           src="/brand-mark.svg"
-          alt="BlackRock Tech"
+          alt={BRAND_CONFIG.name}
           width={36}
           height={36}
           className="h-9 w-9 rounded-lg block"
         />
       }
-      logoHref="/"
+      logoHref={FOOTER_CONFIG.logoHref}
       sheet="#06281a"
       paper="#fafaf8"
       sheetInk="#ffffff"
       paperInk="#0b2417"
       seed={11}
-      height="clamp(620px, 88svh, 820px)"
+      height="clamp(640px, 90svh, 840px)"
       fontSans="var(--font-sans)"
       email={BRAND_CONFIG.contactEmail}
-      newsletter={{
-        label: "cloud, data & product engineering notes",
-        placeholder: "you@company.com",
-      }}
-      status={{
-        label: "taking Q1 engineering & cloud projects",
-        href: "/contact",
-      }}
-      mark="PA · EST 2024"
-      timeZone="America/New_York"
-      timeLabel="EST"
-      socials={[
-        {
-          icon: "linkedin",
-          label: "LinkedIn",
-          href: "https://www.linkedin.com/company/blackrock-technologies-llc/",
-        },
-        {
-          icon: "globe",
-          label: "Website",
-          href: "https://theblackrocktechnology.com",
-        },
-        {
-          icon: "mail",
-          label: "Contact",
-          href: "/contact",
-        },
-      ]}
+      newsletter={FOOTER_CONFIG.newsletter}
+      status={FOOTER_CONFIG.status}
+      mark={FOOTER_CONFIG.mark}
+      timeZone={FOOTER_CONFIG.timeZone}
+      timeLabel={FOOTER_CONFIG.timeLabel}
+      socials={FOOTER_SOCIALS}
       columns={[
         {
-          title: "services",
-          links: [
-            {
-              label: "Full-Stack Engineering",
-              href: "/services/full-stack-software-development",
-            },
-            {
-              label: "UI/UX & Product Design",
-              href: "/services/ui-ux-product-design",
-            },
-            {
-              label: "Data Science & AI",
-              href: "/services/data-science-and-ai-engineering",
-            },
-          ],
-          cta: { label: "All services", href: "/services" },
+          title: FOOTER_COLUMNS.services.heading,
+          links: FOOTER_COLUMNS.services.links,
+          cta: FOOTER_CONFIG.servicesCta,
         },
         {
-          title: "company",
-          links: FOOTER_COLUMNS.company.links.slice(0, 4),
-          cta: { label: "Let's talk", href: "/contact" },
+          title: FOOTER_COLUMNS.company.heading,
+          links: FOOTER_COLUMNS.company.links,
+          cta: FOOTER_CONFIG.companyCta,
         },
       ]}
-      sideLinks={[
-        { icon: "globe", label: "Lansdale, PA", href: "/contact#offices" },
-        { icon: "doc", label: "+1 479-696-1171", href: "tel:+14796961171" },
-      ]}
-      chat={{ label: "let's talk", href: "/contact" }}
+      sideLinks={FOOTER_SIDE_LINKS}
+      chat={FOOTER_CONFIG.chat}
       copyright={BRAND_CONFIG.copyright}
-      credit="Lansdale, PA · US & India"
-      handle={{
-        label: "theblackrocktechnology.com",
-        href: "https://theblackrocktechnology.com",
-      }}
+      credit={FOOTER_CONFIG.credit}
+      handle={FOOTER_CONFIG.handle}
     />
   );
 }

@@ -9,14 +9,11 @@ import {
 } from "framer-motion";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { SITE_VIDEOS } from "@/data/assets";
+import { LAB_BANNER_DATA } from "@/data/home";
 import { PageContainer } from "@/components/global/PageContainer";
 
 /**
- * Light editorial cinema-stage video showcase placed after AboutSection:
- * - Viewport-gated playback: plays with audio while visible, pauses when scrolled
- *   out of view, and resumes from the exact timestamp on re-entry.
- * - Falls back gracefully to muted playback if browser autoplay policy blocks
- *   unmuted play before user interaction, with an explicit Sound toggle.
+ * Light editorial cinema-stage video showcase placed after AboutSection.
  */
 export function LabBannerSection() {
   const stageRef = React.useRef<HTMLDivElement | null>(null);
@@ -49,7 +46,6 @@ export function LabBannerSection() {
         video.muted = isMuted;
         await video.play();
       } catch {
-        // Browser blocked unmuted autoplay before user gesture: fall back to muted
         video.muted = true;
         setIsMuted(true);
         await video.play().catch(() => {});
@@ -99,7 +95,7 @@ export function LabBannerSection() {
 
   return (
     <section
-      aria-label="BlackRock Tech Studio Motion Showcase"
+      aria-label={LAB_BANNER_DATA.ariaLabel}
       className="relative w-full bg-surface text-on-surface py-16 sm:py-20 lg:py-24 border-b border-outline"
     >
       <PageContainer>
@@ -107,16 +103,16 @@ export function LabBannerSection() {
         <div className="mb-10 lg:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="flex flex-col gap-4">
             <h2 className="font-display text-[clamp(32px,4.6vw,64px)] leading-[1.02] tracking-[-0.035em] text-on-surface max-w-[16ch] text-balance">
-              Software craft,{" "}
+              {LAB_BANNER_DATA.headlinePrimary}{" "}
               <span className="font-serif italic font-normal text-primary">
-                design
+                {LAB_BANNER_DATA.headlineAccent}
               </span>{" "}
-              &amp; applied AI.
+              {LAB_BANNER_DATA.headlineSuffix}
             </h2>
           </div>
 
           <p className="max-w-[28ch] font-body text-body-md text-secondary-text shrink-0 lg:text-right">
-            Studio motion reel — plays in view, pauses as you scroll past.
+            {LAB_BANNER_DATA.captionRight}
           </p>
         </div>
 
@@ -153,13 +149,13 @@ export function LabBannerSection() {
               className="absolute inset-0 h-full w-full object-cover block"
             />
 
-            {/* Contrast Scrim for HUD & Caption Legibility */}
+            {/* Contrast Scrim */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-surface-dark/80 via-surface-dark/15 to-transparent"
             />
 
-            {/* Bottom Caption & Floating Playback + Audio Controls */}
+            {/* Bottom Caption & Controls */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-4 sm:p-6 md:p-8 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
               <div className="pointer-events-auto flex items-center gap-2.5 rounded-full bg-surface-dark/80 backdrop-blur-md border border-outline-dark px-4 py-2 text-on-forest shadow-sm max-w-full">
                 <span
@@ -169,7 +165,7 @@ export function LabBannerSection() {
                   }`}
                 />
                 <span className="font-mono text-label-sm tracking-wider text-on-forest/90 truncate">
-                  Cloud, Data &amp; Product Engineering
+                  {LAB_BANNER_DATA.badgeLabel}
                 </span>
               </div>
 

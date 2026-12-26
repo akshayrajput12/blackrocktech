@@ -6,115 +6,126 @@ import type {
 
 export const HOME_SERVICES_SECTION_DATA = {
   eyebrow: "• Our services",
-  headline: "Comprehensive software, UI/UX & data science services.",
+  headlinePrimary: "Core clinical, staffing",
+  headlineAccent: "& engineering",
+  headlineSuffix: "services.",
+  headline: "Core clinical, staffing & engineering services.",
+  marqueeAriaLabel: "Twelve BlackRock Tech Services",
+  allServicesLabel: "All 12 services",
+  featuredBadgeLabel: "Core offering",
   description:
-    "From UX discovery and bespoke design systems to full-stack engineering, AI data pipelines, and cloud deployment.",
+    "Five core offerings—Staffing, Consulting / Managed Services, Clinical Data Management (CDM), SAS Programming, and Biostatistics—backed by seven full-stack, UI/UX, cloud, AI, and QA practices.",
   thumbnail: SITE_ASSETS.fullstackStudio,
 };
 
 export const SERVICES_PAGE_DATA = {
   eyebrow: "• Our services",
   collaboration: "Now partnered with BioClinPharm",
-  headlinePrimary: "Seven capabilities.",
-  headlineSecondary: "One unified engineering studio.",
+  headlinePrimary: "Five core offerings.",
+  headlineSecondary: "Twelve unified capabilities.",
   description:
-    "BlackRock Tech designs and engineers full-stack software, intuitive UI/UX systems, applied data science, cloud infrastructure, and specialized enterprise technology in strategic partnership with BioClinPharm.",
+    "BlackRock Tech delivers Clinical & IT Staffing, FSP Consulting / Managed Services, Clinical Data Management (CDM), SAS Programming, and Biostatistics (CDISC SDTM/ADaM, TLFs, Define-XML)—paired with full-stack software, UI/UX, cloud DevOps, and applied AI in partnership with BioClinPharm.",
   primaryCta: { label: "Explore all services", href: "#services-list" },
   secondaryCta: { label: "Start an enquiry", href: "#enquiry" },
   heroAsset: SITE_ASSETS.fullstackStudio,
   heroCaption:
-    "Full-stack engineering, UI/UX systems & applied data science delivery",
+    "Staffing, FSP Managed Services, CDM, SAS Programming, Biostatistics & Full-Stack Engineering",
   lifecycleEyebrow: "• Delivery philosophy",
   lifecycleBadge: "BlackRock Tech × BioClinPharm",
   lifecycleStatement:
-    "From product discovery and UI/UX systems to cloud deployment and AI automation, we ship reliable digital platforms built to scale across global enterprises and life sciences partners.",
+    "From Clinical & IT Staffing and SLA-governed FSP teams to CDISC-compliant CDM, SAS, Biostatistics, and modern cloud software, we deliver accountable execution across life sciences and enterprise technology.",
   architectureEyebrow: "• Service architecture",
-  architectureHeadline: "Seven specialized capabilities.",
+  architectureHeadline: "Twelve specialized capabilities.",
   architectureCaption:
-    "Select a row to expand scope details or open the full service specification.",
+    "Five featured core offerings (01–05) followed by seven software, cloud, and AI practices (06–12).",
   capabilitiesEyebrow: "• Capabilities & advantages",
   capabilitiesHeadlinePrimary: "Why teams build with BlackRock Tech",
   capabilitiesHeadlineSecondary: "now partnered with BioClinPharm.",
   capabilitiesImages: [
     {
       number: "01",
-      label: "Full-stack web & API architecture",
-      asset: SITE_ASSETS.fullstackStudio,
+      label: "CDM, SAS & Biostatistics delivery",
+      asset: SITE_ASSETS.reelCdiscMatrix,
     },
     {
       number: "02",
-      label: "UI/UX & interactive systems",
-      asset: SITE_ASSETS.uiuxDesignSystems,
+      label: "FSP consulting & talent pods",
+      asset: SITE_ASSETS.techStudioTeam,
     },
     {
       number: "03",
-      label: "Applied AI & product studio",
-      asset: SITE_ASSETS.techStudioTeam,
+      label: "Full-stack, UI/UX & cloud studio",
+      asset: SITE_ASSETS.uiuxDesignSystems,
     },
   ],
   advantages: [
     {
       number: "01",
-      title: "Product-First Engineering",
+      title: "Clinical + IT Staffing Precision",
       description:
-        "Full-stack developers, UI/UX designers, data scientists, and DevOps architects working as one embedded squad.",
+        "Vetted specialists across Contract, Contract-to-Hire, and Direct-Hire models for both clinical biometrics and enterprise engineering.",
       highlighted: false,
     },
     {
       number: "02",
-      title: "Production Rigor",
+      title: "SLA-Governed FSP & Managed Teams",
       description:
-        "Automated testing, strict TypeScript contracts, accessibility audits, and hardened CI/CD built into every release.",
+        "Flexible engagement structures with dedicated functional pods, transparent KPIs, and milestone-based delivery governance.",
       highlighted: false,
     },
     {
       number: "03",
-      title: "Global Delivery",
+      title: "CDISC & Regulatory Rigor",
       description:
-        "Serving product organizations worldwide with aligned engineering and partnership hubs across the US and India.",
+        "Submission-ready CDM, SAS Programming, and Biostatistics built around CDISC SDTM/ADaM, TLFs, and Define-XML standards.",
       highlighted: false,
     },
     {
       number: "04",
       title: "BioClinPharm Alliance",
       description:
-        "Strategic domain partnership combining modern software craft with BioClinPharm's clinical and data expertise.",
+        "Strategic domain partnership uniting modern software engineering and cloud infrastructure with BioClinPharm's clinical and regulatory leadership.",
       highlighted: true,
     },
   ],
   processEyebrow: "• Delivery process",
-  processHeadline: "Five structured stages from discovery to production.",
-  processCaption: "Modern software & design execution model",
+  processHeadline: "Five structured stages from scoping to submission & scale.",
+  processCaption: "Unified clinical, staffing & software execution model",
   ctaCollaboration: "Now partnered with BioClinPharm",
-  ctaHeadline: "Ready to build your next digital platform?",
+  ctaHeadline: "Ready to scale your clinical or engineering program?",
   ctaButtonLabel: "Start an enquiry",
 };
 
 export const SERVICE_PROCESS_STEPS: ServiceProcessStep[] = [
   {
     number: "01",
-    title: "Discovery",
-    description: "Product scoping, technical architecture, and user journey mapping.",
+    title: "Discovery & Alignment",
+    description:
+      "Scope study milestones, staffing skill matrices, SLA targets, or software architecture blueprints.",
   },
   {
     number: "02",
-    title: "UI/UX Design",
-    description: "Tokenized design systems, interactive prototypes, and usability QA.",
+    title: "Team & Protocol Setup",
+    description:
+      "Deploy vetted clinical/IT talent, configure FSP governance, EDC specs, or UI/UX design tokens.",
   },
   {
     number: "03",
-    title: "Full-Stack Build",
-    description: "Modular frontend, distributed APIs, and ML pipeline engineering.",
+    title: "Execution & Programming",
+    description:
+      "Run data cleaning, CDISC SDTM/ADaM SAS programming, biostatistics, or full-stack cloud builds.",
   },
   {
     number: "04",
-    title: "QA & Hardening",
-    description: "Automated Playwright suites, load benchmarking, and security audits.",
+    title: "QC, Pinnacle 21 & QA",
+    description:
+      "Double programming, TLF/Define-XML validation, automated Playwright suites, and compliance audits.",
   },
   {
     number: "05",
-    title: "Scale & Operate",
-    description: "Zero-downtime cloud releases, observability, and continuous iteration.",
+    title: "Submission & Scale",
+    description:
+      "Database lock, regulatory-ready reporting packages, zero-downtime cloud releases, and ongoing governance.",
   },
 ];
 
@@ -122,35 +133,627 @@ export const SERVICE_ENQUIRY_DATA = {
   eyebrow: "• Service enquiry",
   defaultEyebrow: "• Start an enquiry",
   headlinePrimary: "Scope your",
-  headlineSecondary: "engineering build.",
+  headlineSecondary: "program or team.",
   description:
-    "Select a capability area and share your product roadmap. Our engineering and design leads respond across our United States and India studios.",
-  email: "hr@bioclinpharm.com",
-  indiaPhones: "India: +91-9182665924 / +91-9390281309",
-  usaPhone: "USA: +1 (484) 630-1569",
-  offices: [
-    "Bangalore: #11, Bhannergerghatta road, Bangalore, Karnataka, India Pincode-560076",
-    "Hyderabad: Flat - 14, Block-B, Maheshwari Towers, Prem Nagar Rd, Shyam Rao Nagar, Banjara Hills, Hyderabad, Telangana",
-    "Devon, PA: 332 Sugartown Road, Devon, Pennsylvania, 19333",
-    "Cincinnati, OH: Riddle Road, Cincinnati, Ohio, 45220",
-  ],
+    "Select a capability area and share your clinical study timeline, staffing need, or software roadmap. Our US and India leads respond within one business day.",
   submitLabel: "Submit enquiry",
   footerNote: "BlackRock Tech · Now partnered with BioClinPharm",
 };
 
 export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
   {
+    id: "staffing",
+    slug: "staffing",
+    number: "(01)",
+    title: "Staffing (Clinical & IT)",
+    short: "Staffing",
+    shortTitle: "Staffing",
+    featured: true,
+    category: "Talent & Consulting",
+    heroHeadlineTop: "Clinical & IT staffing,",
+    heroHeadlineMuted: "vetted for immediate impact.",
+    description:
+      "Contract, contract-to-hire, and direct-hire talent acquisition across clinical research, biometrics, and modern IT engineering.",
+    summary:
+      "Contract, contract-to-hire, and direct-hire staffing across both clinical biometrics (CDM, SAS, Biostatistics, CRA, Regulatory) and enterprise IT (Cloud, DevOps, Data, Full-Stack).",
+    heroAsset: SITE_ASSETS.techStudioTeam,
+    heroCaption:
+      "Contract, contract-to-hire & direct-hire talent across clinical and IT disciplines",
+    architectureEyebrow: "• Core offering · Talent solutions",
+    architectureSummary:
+      "Rapid access to pre-vetted clinical biometrics and IT engineering specialists aligned to your domain stack and compliance requirements.",
+    ctaLabel: "Request staffing support",
+    overviewStatement:
+      "Hiring delays stall clinical milestones and product roadmaps alike. We deliver domain-screened specialists across flexible contract, contract-to-hire, and permanent direct-hire models.",
+    overviewColumns: [
+      {
+        heading: "Clinical & Biometrics Talent",
+        body: "Experienced Clinical Data Managers, SAS Programmers (SDTM/ADaM/TLFs), Biostatisticians, Clinical Trial Associates, Medical Writers, and Pharmacovigilance specialists.",
+      },
+      {
+        heading: "Enterprise IT & Cloud Talent",
+        body: "Senior Full-Stack Engineers, Cloud & DevOps Architects (AWS, Azure, Kubernetes), Data/ETL Engineers, Tableau/Power BI Developers, UI/UX Designers, and QA Automation Leads.",
+      },
+    ],
+    includedTitle: "Engagement Models",
+    includedDescription:
+      "Flexible hiring structures built for sponsor timelines, CRO surges, and technology roadmaps.",
+    includedItems: [
+      "Contract staffing for immediate study & sprint surges",
+      "Contract-to-hire with structured performance conversion",
+      "Direct-hire permanent search for leadership & core roles",
+      "Technical & regulatory screening by domain practitioners",
+      "US (W-2 / Corp-to-Corp) & India talent pools",
+      "Onboarding tracking, timesheets & retention support",
+    ],
+    deliverablesHeading: "Six core staffing capabilities",
+    deliverablesCaption:
+      "Structured screening, fast shortlists & compliant onboarding",
+    deliverables: [
+      {
+        number: "01",
+        icon: "factCheck",
+        title: "Practitioner-Led Vetting",
+        description:
+          "Candidates evaluated on real CDISC/SAS, EDC, or cloud architecture assessments—not keyword matches.",
+      },
+      {
+        number: "02",
+        icon: "schema",
+        title: "Contract Placement",
+        description:
+          "Rapid deployment for Phase I–IV trial peaks, database locks, or cloud migration sprints.",
+      },
+      {
+        number: "03",
+        icon: "analytics",
+        title: "Contract-to-Hire Pathways",
+        description:
+          "Evaluate cultural fit and production velocity on live programs before full-time conversion.",
+      },
+      {
+        number: "04",
+        icon: "code",
+        title: "Direct-Hire Search",
+        description:
+          "Targeted executive and senior specialist recruiting across US and India hubs.",
+      },
+      {
+        number: "05",
+        icon: "dataset",
+        title: "Clinical + IT Cross-Coverage",
+        description:
+          "Unified talent partner covering both R&D biometrics teams and corporate IT modernization.",
+      },
+      {
+        number: "06",
+        icon: "package",
+        title: "Compliance & Onboarding Pack",
+        description:
+          "Verified credentials, background checks, SOP readiness, and dedicated account management.",
+        highlighted: true,
+      },
+    ],
+    tools: {
+      primary: [
+        "Contract",
+        "Contract-to-Hire",
+        "Direct-Hire",
+        "Clinical Staffing",
+        "IT Staffing",
+        "Biometrics",
+      ],
+      secondary: [
+        "CDM / EDC",
+        "SAS / CDISC",
+        "Biostatistics",
+        "AWS & Azure",
+        "Full-Stack",
+        "US & India",
+      ],
+    },
+    tags: ["Contract", "Contract-to-Hire", "Direct-Hire", "Clinical & IT"],
+    relatedSlugs: [
+      "consulting-managed-services",
+      "clinical-data-management",
+      "sas-programming",
+    ],
+  },
+  {
+    id: "consulting-managed-services",
+    slug: "consulting-managed-services",
+    number: "(02)",
+    title: "Consulting / Managed Services",
+    short: "Consulting & FSP",
+    shortTitle: "Consulting & FSP",
+    featured: true,
+    category: "Talent & Consulting",
+    heroHeadlineTop: "FSP dedicated teams,",
+    heroHeadlineMuted: "governed by clear SLAs.",
+    description:
+      "Functional Service Provider (FSP) dedicated teams and flexible managed services backed by measurable SLAs and governance.",
+    summary:
+      "Functional Service Provider (FSP) dedicated teams and flexible managed delivery models with defined SLAs, operational governance, and transparent milestone accountability.",
+    heroAsset: SITE_ASSETS.reelGlobalRegulatory,
+    heroCaption:
+      "Dedicated FSP pods, flexible engagement models & SLA-backed delivery governance",
+    architectureEyebrow: "• Core offering · FSP & Managed Services",
+    architectureSummary:
+      "Flexible engagement structures combining dedicated functional teams with sponsor-aligned SOPs, KPI scorecards, and continuous governance.",
+    ctaLabel: "Scope an FSP engagement",
+    overviewStatement:
+      "Scale functional capacity without losing operational control. Our FSP and managed service pods integrate seamlessly into your SOPs while owning throughput, quality metrics, and delivery governance.",
+    overviewColumns: [
+      {
+        heading: "FSP Dedicated Functional Teams",
+        body: "Embedded multidisciplinary pods across CDM, SAS Programming, Biostatistics, Cloud Ops, or Application Engineering operating as an extension of your internal leadership.",
+      },
+      {
+        heading: "Flexible Engagement & SLA Governance",
+        body: "Structured quarterly business reviews, cycle-time SLAs, capacity ramp-up/ramp-down flexibility, and transparent resource utilization reporting.",
+      },
+    ],
+    includedTitle: "Managed Service Scope",
+    includedDescription:
+      "Accountable delivery frameworks tailored for biotech sponsors, CROs, and enterprise IT leaders.",
+    includedItems: [
+      "Dedicated FSP pods (biometrics, CDM, or software engineering)",
+      "Flexible capacity scaling across study & product cycles",
+      "Defined SLAs, turnaround targets & quality gates",
+      "Monthly & quarterly executive governance scorecards",
+      "Seamless SOP, EDC & Git repository integration",
+      "Dedicated engagement lead & continuity planning",
+    ],
+    deliverablesHeading: "Six core FSP & consulting deliverables",
+    deliverablesCaption:
+      "Predictable throughput, governance cadence & quality accountability",
+    deliverables: [
+      {
+        number: "01",
+        icon: "schema",
+        title: "Operating & Governance Charter",
+        description:
+          "Clear RACI matrices, escalation paths, communication cadence, and SOP alignment.",
+      },
+      {
+        number: "02",
+        icon: "dataset",
+        title: "Dedicated Functional Pod",
+        description:
+          "Cross-trained specialists retained on your account to preserve institutional knowledge.",
+      },
+      {
+        number: "03",
+        icon: "analytics",
+        title: "SLA & KPI Scorecards",
+        description:
+          "Live tracking of query turnaround, programming defect rates, and sprint velocity.",
+      },
+      {
+        number: "04",
+        icon: "factCheck",
+        title: "Quality & Audit Readiness",
+        description:
+          "Standardized QC checklists, peer review logs, and inspection-ready documentation.",
+      },
+      {
+        number: "05",
+        icon: "code",
+        title: "Flexible Capacity Scaling",
+        description:
+          "Structured ramp plans for interim analyses, regulatory submissions, or platform releases.",
+      },
+      {
+        number: "06",
+        icon: "package",
+        title: "Executive Governance Reviews",
+        description:
+          "Quarterly business reviews covering risk mitigation, cost optimization, and roadmap alignment.",
+        highlighted: true,
+      },
+    ],
+    tools: {
+      primary: [
+        "FSP Model",
+        "Managed Services",
+        "SLA Governance",
+        "Dedicated Pods",
+        "KPI Scorecards",
+        "Flexible Scaling",
+      ],
+      secondary: [
+        "RACI Matrix",
+        "SOP Alignment",
+        "Capacity Planning",
+        "QBR Reporting",
+        "US & India",
+        "BioClinPharm Alliance",
+      ],
+    },
+    tags: [
+      "FSP Dedicated Teams",
+      "SLA & Governance",
+      "Flexible Engagement",
+      "Managed Delivery",
+    ],
+    relatedSlugs: [
+      "staffing",
+      "clinical-data-management",
+      "enterprise-tech-and-clinical-systems",
+    ],
+  },
+  {
+    id: "clinical-data-management",
+    slug: "clinical-data-management",
+    number: "(03)",
+    title: "Clinical Data Management (CDM)",
+    short: "CDM",
+    shortTitle: "CDM",
+    featured: true,
+    category: "Clinical & Biometrics",
+    heroHeadlineTop: "Clinical Data Management,",
+    heroHeadlineMuted: "built for clean database lock.",
+    description:
+      "End-to-end Clinical Data Management including EDC build, CRF/eCRF design, data cleaning, SAE reconciliation, and database lock.",
+    summary:
+      "End-to-end Clinical Data Management spanning study startup, eCRF & EDC build, edit checks, query resolution, medical coding, SAE reconciliation, and inspection-ready database lock.",
+    heroAsset: SITE_ASSETS.clinicalPipeline,
+    heroCaption:
+      "EDC build, edit-check validation, medical coding & on-time database lock",
+    architectureEyebrow: "• Core offering · Clinical Data Management",
+    architectureSummary:
+      "Audit-ready clinical data workflows aligned with ICH-GCP, 21 CFR Part 11, and CDASH standards in collaboration with BioClinPharm.",
+    ctaLabel: "Scope a CDM study",
+    overviewStatement:
+      "Clean, timely clinical data drives confident regulatory decisions. We manage every step from protocol-aligned eCRF design and UAT through ongoing data review and final database lock.",
+    overviewColumns: [
+      {
+        heading: "Study Startup & EDC Build",
+        body: "CDASH-aligned CRF/eCRF design, Data Management Plan (DMP) authoring, edit-check specifications, UAT scripts, and external vendor data transfer specifications (DTS).",
+      },
+      {
+        heading: "Data Cleaning, Coding & DB Lock",
+        body: "Automated & manual discrepancy management, MedDRA and WHODrug medical coding, SAE/safety reconciliation, third-party lab reconciliation, and formal DB lock.",
+      },
+    ],
+    includedTitle: "CDM Scope of Work",
+    includedDescription:
+      "Complete Phase I–IV clinical data management execution supporting single studies and multi-study FSP programs.",
+    includedItems: [
+      "Data Management Plan (DMP) & Data Validation Plan (DVP)",
+      "eCRF design, CDASH mapping & EDC build / UAT",
+      "Edit check programming & external lab/ePRO reconciliation",
+      "MedDRA & WHODrug medical coding",
+      "SAE reconciliation & ongoing query management",
+      "Database freeze, soft/hard lock & archival packages",
+    ],
+    deliverablesHeading: "Six core CDM deliverables",
+    deliverablesCaption:
+      "GCP-compliant documentation, clean listings & predictable lock timelines",
+    deliverables: [
+      {
+        number: "01",
+        icon: "schema",
+        title: "DMP & Annotated CRFs",
+        description:
+          "Comprehensive Data Management Plans, eCRF completion guidelines, and CDASH annotations.",
+      },
+      {
+        number: "02",
+        icon: "dataset",
+        title: "Validated EDC & Edit Checks",
+        description:
+          "Fully tested database builds with documented User Acceptance Testing (UAT) evidence.",
+      },
+      {
+        number: "03",
+        icon: "factCheck",
+        title: "Query & Cleaning Trackers",
+        description:
+          "Proactive discrepancy review, site query aging metrics, and clean-patient status reports.",
+      },
+      {
+        number: "04",
+        icon: "code",
+        title: "External Data Reconciliation",
+        description:
+          "Automated checks across central labs, PK/PD, ECG, IXRS/RTSM, and eCOA/ePRO feeds.",
+      },
+      {
+        number: "05",
+        icon: "analytics",
+        title: "Safety & Medical Coding",
+        description:
+          "Consistent MedDRA/WHODrug coding reviews and SAE database reconciliation listings.",
+      },
+      {
+        number: "06",
+        icon: "package",
+        title: "Database Lock Package",
+        description:
+          "Final clean dataset sign-off, audit-trail export, and regulatory archive delivery.",
+        highlighted: true,
+      },
+    ],
+    tools: {
+      primary: [
+        "EDC Build",
+        "CDASH",
+        "MedDRA",
+        "WHODrug",
+        "DMP / DVP",
+        "DB Lock",
+      ],
+      secondary: [
+        "21 CFR Part 11",
+        "ICH-GCP",
+        "SAE Reconciliation",
+        "UAT",
+        "eCOA / Lab DTS",
+        "Query Ops",
+      ],
+    },
+    tags: ["EDC Build", "Data Cleaning", "DB Lock", "CDASH / CDISC"],
+    relatedSlugs: [
+      "sas-programming",
+      "biostatistics",
+      "consulting-managed-services",
+    ],
+  },
+  {
+    id: "sas-programming",
+    slug: "sas-programming",
+    number: "(04)",
+    title: "SAS Programming",
+    short: "SAS Programming",
+    shortTitle: "SAS Programming",
+    featured: true,
+    category: "Clinical & Biometrics",
+    heroHeadlineTop: "SAS programming,",
+    heroHeadlineMuted: "submission-ready by standard.",
+    description:
+      "CDISC SDTM & ADaM dataset programming, Tables, Listings & Figures (TLFs), Define-XML, and Pinnacle 21 validation.",
+    summary:
+      "Clinical SAS programming for CDISC SDTM and ADaM datasets, Tables, Listings & Figures (TLFs), Define-XML, Reviewer's Guides (SDRG/ADRG), and Pinnacle 21 compliance.",
+    heroAsset: SITE_ASSETS.reelCdiscMatrix,
+    heroCaption:
+      "CDISC SDTM/ADaM transformations, validated TLFs & Define-XML submission packages",
+    architectureEyebrow: "• Core offering · Clinical Programming",
+    architectureSummary:
+      "Reproducible SAS macro libraries and independent double programming delivering clean NDA, BLA, MAA, and ISS/ISE submission datasets.",
+    ctaLabel: "Discuss SAS programming",
+    overviewStatement:
+      "Regulatory reviewers expect traceable, consistent datasets from raw EDC capture to final TLF outputs. Our SAS programmers enforce strict CDISC compliance and double-programmed QC.",
+    overviewColumns: [
+      {
+        heading: "CDISC SDTM & ADaM Mapping",
+        body: "Mapping specifications, annotated CRFs (aCRF), SDTM domain generation, ADaM analysis datasets, and Pinnacle 21 validation issue resolution.",
+      },
+      {
+        heading: "TLFs, Define-XML & Submission Packages",
+        body: "Validated Tables, Listings & Figures (TLFs) for CSRs, DSMB/IDMC, and ISS/ISE pooled analyses, plus Define-XML 2.0/2.1, SDRG, and ADRG authoring.",
+      },
+    ],
+    includedTitle: "SAS Programming Scope",
+    includedDescription:
+      "Independent primary & QC programming across Phase I–IV trials and integrated regulatory summaries.",
+    includedItems: [
+      "CDISC SDTM mapping specifications & dataset generation",
+      "ADaM specifications & analysis dataset programming",
+      "Tables, Listings & Figures (TLFs) & efficacy/safety macros",
+      "Define-XML, aCRF, cSDRG & ADRG preparation",
+      "Pinnacle 21 OpenCDISC validation & discrepancy resolution",
+      "ISS / ISE data pooling & ad-hoc DMC/DSMB outputs",
+    ],
+    deliverablesHeading: "Six core SAS programming deliverables",
+    deliverablesCaption:
+      "Traceable CDISC datasets, double-programmed TLFs & clean Pinnacle 21 logs",
+    deliverables: [
+      {
+        number: "01",
+        icon: "schema",
+        title: "SDTM Specs & aCRF",
+        description:
+          "Detailed mapping specifications and CDISC-annotated case report forms ready for submission.",
+      },
+      {
+        number: "02",
+        icon: "dataset",
+        title: "CDISC SDTM Datasets",
+        description:
+          "Validated XPT domains with complete variable traceability and controlled terminology.",
+      },
+      {
+        number: "03",
+        icon: "code",
+        title: "ADaM Analysis Datasets",
+        description:
+          "ADSL, ADAE, ADLB, ADTTE, and efficacy ADaM datasets supporting primary & sensitivity endpoints.",
+      },
+      {
+        number: "04",
+        icon: "analytics",
+        title: "Validated TLFs",
+        description:
+          "Publication-grade Tables, Listings & Figures produced via independent double programming.",
+      },
+      {
+        number: "05",
+        icon: "factCheck",
+        title: "Define-XML & Pinnacle 21",
+        description:
+          "Submission-ready Define-XML 2.x, style sheets, and clean Pinnacle 21 validation reports.",
+      },
+      {
+        number: "06",
+        icon: "package",
+        title: "cSDRG / ADRG & eCTD Bundle",
+        description:
+          "Complete Study and Analysis Data Reviewer's Guides packaged for FDA/EMA/PMDA review.",
+        highlighted: true,
+      },
+    ],
+    tools: {
+      primary: [
+        "SAS",
+        "CDISC SDTM",
+        "ADaM",
+        "TLFs",
+        "Define-XML",
+        "Pinnacle 21",
+      ],
+      secondary: [
+        "aCRF",
+        "cSDRG / ADRG",
+        "ISS / ISE",
+        "XPT v5",
+        "Double QC",
+        "DSMB / IDMC",
+      ],
+    },
+    tags: ["CDISC SDTM", "ADaM", "TLFs", "Define-XML"],
+    relatedSlugs: [
+      "biostatistics",
+      "clinical-data-management",
+      "staffing",
+    ],
+  },
+  {
+    id: "biostatistics",
+    slug: "biostatistics",
+    number: "(05)",
+    title: "Biostatistics",
+    short: "Biostatistics",
+    shortTitle: "Biostatistics",
+    featured: true,
+    category: "Clinical & Biometrics",
+    heroHeadlineTop: "Biostatistics,",
+    heroHeadlineMuted: "rigorous from protocol to approval.",
+    description:
+      "Clinical trial biostatistics covering study design, SAP authoring, CDISC SDTM/ADaM alignment, TLFs, and Define-XML submission support.",
+    summary:
+      "End-to-end biostatistics covering protocol study design, sample size power calculations, Statistical Analysis Plans (SAP), CDISC SDTM/ADaM alignment, TLF shells, Define-XML, and regulatory defense.",
+    heroAsset: SITE_ASSETS.reelBiostatisticsWave,
+    heroCaption:
+      "Study design, SAP authoring, CDISC SDTM/ADaM statistical strategy, TLFs & Define-XML",
+    architectureEyebrow: "• Core offering · Biostatistics",
+    architectureSummary:
+      "ICH E9-compliant statistical methodology guiding Phase I–IV clinical trials, interim DSMB analyses, and regulatory submissions.",
+    ctaLabel: "Consult a biostatistician",
+    overviewStatement:
+      "Sound statistical strategy protects trial integrity before the first patient is enrolled and strengthens regulatory clarity through final submission.",
+    overviewColumns: [
+      {
+        heading: "Trial Design & SAP Authoring",
+        body: "Sample size & power justification, randomization schemes, adaptive & Bayesian designs, Statistical Analysis Plans (SAP), and mock TLF shells.",
+      },
+      {
+        heading: "CDISC SDTM/ADaM, TLFs & Submission Defense",
+        body: "Statistical oversight of CDISC SDTM/ADaM derivations, TLF interpretation, Define-XML metadata review, ISS/ISE integration, and FDA/EMA briefing support.",
+      },
+    ],
+    includedTitle: "Biostatistics Scope",
+    includedDescription:
+      "Strategic statistical leadership integrated with SAS programming and CDM workflows.",
+    includedItems: [
+      "Protocol statistical sections & sample size calculations",
+      "Randomization lists & IWRS/RTSM statistical specs",
+      "Statistical Analysis Plans (SAP) & mock TLF shells",
+      "CDISC SDTM/ADaM derivation review & estimand alignment",
+      "Interim / DSMB analysis & CSR statistical reporting",
+      "TLFs, Define-XML review & FDA/EMA regulatory responses",
+    ],
+    deliverablesHeading: "Six core biostatistics deliverables",
+    deliverablesCaption:
+      "ICH E9 statistical precision across design, analysis & regulatory review",
+    deliverables: [
+      {
+        number: "01",
+        icon: "schema",
+        title: "Study Design & Power Memo",
+        description:
+          "Hypothesis framing, endpoint hierarchy, sample size simulations, and randomization specs.",
+      },
+      {
+        number: "02",
+        icon: "factCheck",
+        title: "Statistical Analysis Plan (SAP)",
+        description:
+          "Comprehensive SAP aligned with ICH E9(R1) estimands, missing-data handling, and sensitivity models.",
+      },
+      {
+        number: "03",
+        icon: "analytics",
+        title: "TLF Shells & Statistical Review",
+        description:
+          "Mock Table, Listing & Figure shells and senior biostatistical review of final TLFs.",
+      },
+      {
+        number: "04",
+        icon: "dataset",
+        title: "CDISC SDTM / ADaM Alignment",
+        description:
+          "Statistical oversight of ADaM derivations, censoring rules, and Define-XML traceability.",
+      },
+      {
+        number: "05",
+        icon: "code",
+        title: "DSMB / Interim Packages",
+        description:
+          "Unblinded/blinded interim outputs and independent statistician support for safety boards.",
+      },
+      {
+        number: "06",
+        icon: "package",
+        title: "CSR & Submission Support",
+        description:
+          "CSR statistical narratives, ISS/ISE strategy, and regulatory agency query responses.",
+        highlighted: true,
+      },
+    ],
+    tools: {
+      primary: [
+        "CDISC SDTM",
+        "ADaM",
+        "TLFs",
+        "Define-XML",
+        "SAP",
+        "SAS & R",
+      ],
+      secondary: [
+        "ICH E9(R1)",
+        "Sample Size",
+        "Estimands",
+        "DSMB / IDMC",
+        "ISS / ISE",
+        "FDA / EMA",
+      ],
+    },
+    tags: ["CDISC SDTM/ADaM", "TLFs", "Define-XML", "SAP & Study Design"],
+    relatedSlugs: [
+      "sas-programming",
+      "clinical-data-management",
+      "data-science-and-ai-engineering",
+    ],
+  },
+  {
     id: "full-stack",
     slug: "full-stack-software-development",
-    number: "(01)",
+    number: "(06)",
     title: "Full-Stack Software Development",
+    short: "Full-Stack",
     shortTitle: "Full-Stack",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "Full-stack systems,",
     heroHeadlineMuted: "engineered for resilience.",
+    description:
+      "Next.js, React, TypeScript, Node.js, Python & scalable PostgreSQL API architectures.",
     summary:
       "End-to-end web application development across Next.js, React, TypeScript, Node.js, Python, and relational databases with strict API contracts and sub-second responsiveness.",
     heroAsset: SITE_ASSETS.fullstackStudio,
-    heroCaption: "Modular Next.js storefronts, SaaS platforms & distributed API layers",
+    heroCaption:
+      "Modular Next.js storefronts, SaaS platforms & distributed API layers",
     architectureEyebrow: "• Core capabilities",
     architectureSummary:
       "Type-safe full-stack engineering designed for rapid iteration, clean data modeling, and long-term maintainability.",
@@ -179,7 +782,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "Performance budgets & Core Web Vitals tuning",
     ],
     deliverablesHeading: "Six core full-stack deliverables",
-    deliverablesCaption: "Clean repositories, automated checks & deployment pipelines",
+    deliverablesCaption:
+      "Clean repositories, automated checks & deployment pipelines",
     deliverables: [
       {
         number: "01",
@@ -226,8 +830,23 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       },
     ],
     tools: {
-      primary: ["Next.js", "TypeScript", "React", "Node.js", "PostgreSQL", "Python"],
-      secondary: ["GraphQL", "Prisma", "Redis", "Docker", "Tailwind CSS", "Playwright", "REST"],
+      primary: [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Python",
+      ],
+      secondary: [
+        "GraphQL",
+        "Prisma",
+        "Redis",
+        "Docker",
+        "Tailwind CSS",
+        "Playwright",
+        "REST",
+      ],
     },
     tags: ["Next.js", "TypeScript", "APIs", "PostgreSQL"],
     relatedSlugs: [
@@ -239,15 +858,21 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
   {
     id: "ui-ux-design",
     slug: "ui-ux-product-design",
-    number: "(02)",
+    number: "(07)",
     title: "UI/UX & Product Design",
+    short: "UI/UX Design",
     shortTitle: "UI/UX Design",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "UI/UX & motion systems,",
     heroHeadlineMuted: "crafted for clarity.",
+    description:
+      "Design systems, Figma prototyping, GSAP & Framer Motion interactions, and WCAG-accessible interfaces.",
     summary:
       "Research-backed user experiences, design token libraries, Figma-to-code component systems, and fluid GSAP & Framer Motion interactions that make complex workflows effortless.",
     heroAsset: SITE_ASSETS.uiuxDesignSystems,
-    heroCaption: "Semantic design tokens, kinetic typography & interactive motion architecture",
+    heroCaption:
+      "Semantic design tokens, kinetic typography & interactive motion architecture",
     architectureEyebrow: "• Design system architecture",
     architectureSummary:
       "Cohesive visual language spanning wireframes, high-craft interactive prototypes, and accessible frontend primitives.",
@@ -276,7 +901,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "WCAG AA contrast & keyboard navigation QA",
     ],
     deliverablesHeading: "Six core UI/UX deliverables",
-    deliverablesCaption: "Design tokens & production-ready interaction specs",
+    deliverablesCaption:
+      "Design tokens & production-ready interaction specs",
     deliverables: [
       {
         number: "01",
@@ -323,8 +949,22 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       },
     ],
     tools: {
-      primary: ["Figma", "Tailwind v4", "Framer Motion", "GSAP", "Shadcn UI", "CSS Tokens"],
-      secondary: ["Lenis", "WCAG AA", "Storybook", "SVG Motion", "Responsive Grid", "Prototyping"],
+      primary: [
+        "Figma",
+        "Tailwind v4",
+        "Framer Motion",
+        "GSAP",
+        "Shadcn UI",
+        "CSS Tokens",
+      ],
+      secondary: [
+        "Lenis",
+        "WCAG AA",
+        "Storybook",
+        "SVG Motion",
+        "Responsive Grid",
+        "Prototyping",
+      ],
     },
     tags: ["Design Systems", "Figma", "GSAP Motion", "UX Research"],
     relatedSlugs: [
@@ -336,15 +976,21 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
   {
     id: "data-science-ai",
     slug: "data-science-and-ai-engineering",
-    number: "(03)",
+    number: "(08)",
     title: "Data Science & AI Engineering",
+    short: "Data & AI",
     shortTitle: "Data & AI",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "Applied data science,",
     heroHeadlineMuted: "from pipelines to decisions.",
+    description:
+      "Predictive ML pipelines, ETL data engineering, Tableau/Power BI analytics & evaluated LLM workflows.",
     summary:
       "Production machine learning, analytics warehouses, predictive modeling, and domain-grounded LLM workflows built with measurable evaluation and governance.",
     heroAsset: SITE_ASSETS.heroAnalytics,
-    heroCaption: "Statistical modeling, ETL data engineering & evaluated AI workflows",
+    heroCaption:
+      "Statistical modeling, ETL data engineering & evaluated AI workflows",
     architectureEyebrow: "• Intelligence pipeline",
     architectureSummary:
       "Turning fragmented operational datasets into governed analytics warehouses, forecasting models, and decision support tools.",
@@ -373,7 +1019,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "Model versioning & reproducible notebooks",
     ],
     deliverablesHeading: "Six core Data & AI deliverables",
-    deliverablesCaption: "Governed pipelines, evaluated models & decision UIs",
+    deliverablesCaption:
+      "Governed pipelines, evaluated models & decision UIs",
     deliverables: [
       {
         number: "01",
@@ -421,7 +1068,14 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
     ],
     tools: {
       primary: ["Python", "PyTorch", "Pandas", "SQL", "dbt", "FastAPI"],
-      secondary: ["Airflow", "Snowflake", "BigQuery", "Scikit-learn", "Vector Search", "Telemetry"],
+      secondary: [
+        "Airflow",
+        "Snowflake",
+        "BigQuery",
+        "Scikit-learn",
+        "Vector Search",
+        "Telemetry",
+      ],
     },
     tags: ["Machine Learning", "ETL", "LLM Workflows", "Analytics"],
     relatedSlugs: [
@@ -433,15 +1087,21 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
   {
     id: "mobile-apps",
     slug: "mobile-and-cross-platform-apps",
-    number: "(04)",
+    number: "(09)",
     title: "Mobile & Cross-Platform Apps",
+    short: "Mobile Apps",
     shortTitle: "Mobile Apps",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "Mobile products,",
     heroHeadlineMuted: "built for daily engagement.",
+    description:
+      "iOS, Android & React Native mobile apps with offline-first sync and biometric security.",
     summary:
       "Responsive iOS, Android, and cross-platform React Native applications featuring offline sync, biometric security, real-time notifications, and native-grade gestures.",
     heroAsset: SITE_ASSETS.heroDna,
-    heroCaption: "Cross-platform mobile apps, offline-first sync & App Store releases",
+    heroCaption:
+      "Cross-platform mobile apps, offline-first sync & App Store releases",
     architectureEyebrow: "• Mobile architecture",
     architectureSummary:
       "Shared business logic and native-feeling UI primitives across iOS and Android without maintaining fragmented teams.",
@@ -470,7 +1130,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "App Store & Google Play release automation",
     ],
     deliverablesHeading: "Six core mobile deliverables",
-    deliverablesCaption: "High-fps mobile apps engineered from design to store approval",
+    deliverablesCaption:
+      "High-fps mobile apps engineered from design to store approval",
     deliverables: [
       {
         number: "01",
@@ -517,8 +1178,22 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       },
     ],
     tools: {
-      primary: ["React Native", "TypeScript", "Expo", "iOS", "Android", "SQLite"],
-      secondary: ["Reanimated", "Push APNs", "FCM", "Fastlane", "TestFlight", "REST / GraphQL"],
+      primary: [
+        "React Native",
+        "TypeScript",
+        "Expo",
+        "iOS",
+        "Android",
+        "SQLite",
+      ],
+      secondary: [
+        "Reanimated",
+        "Push APNs",
+        "FCM",
+        "Fastlane",
+        "TestFlight",
+        "REST / GraphQL",
+      ],
     },
     tags: ["iOS & Android", "React Native", "Offline Sync", "Store Ops"],
     relatedSlugs: [
@@ -530,15 +1205,21 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
   {
     id: "cloud-devops",
     slug: "cloud-infrastructure-and-devops",
-    number: "(05)",
+    number: "(10)",
     title: "Cloud Infrastructure & DevOps",
+    short: "Cloud & DevOps",
     shortTitle: "Cloud & DevOps",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "Cloud infrastructure,",
     heroHeadlineMuted: "automated by design.",
+    description:
+      "AWS, Azure & GCP Terraform IaC, Kubernetes orchestration, zero-downtime CI/CD & observability.",
     summary:
       "Infrastructure-as-code architectures, containerized deployments, zero-downtime CI/CD pipelines, FinOps cost optimization, and full-stack observability.",
-    heroAsset: SITE_ASSETS.reelCdiscMatrix,
-    heroCaption: "Terraform IaC, Kubernetes orchestration & resilient deployment workflows",
+    heroAsset: SITE_ASSETS.reelProtocolDesign,
+    heroCaption:
+      "Terraform IaC, Kubernetes orchestration & resilient deployment workflows",
     architectureEyebrow: "• Platform engineering",
     architectureSummary:
       "Version-controlled environments across AWS, GCP, Azure, or Vercel with reproducible disaster recovery.",
@@ -567,7 +1248,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "Cloud spend optimization & backup drills",
     ],
     deliverablesHeading: "Six core DevOps deliverables",
-    deliverablesCaption: "Predictable releases & observable cloud topologies",
+    deliverablesCaption:
+      "Predictable releases & observable cloud topologies",
     deliverables: [
       {
         number: "01",
@@ -614,10 +1296,24 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       },
     ],
     tools: {
-      primary: ["AWS", "GCP", "Docker", "Kubernetes", "Terraform", "GitHub Actions"],
-      secondary: ["Vercel", "Cloudflare", "OpenTelemetry", "Grafana", "IAM", "FinOps"],
+      primary: [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+      ],
+      secondary: [
+        "GitHub Actions",
+        "Vercel",
+        "OpenTelemetry",
+        "Grafana",
+        "IAM",
+        "FinOps",
+      ],
     },
-    tags: ["AWS & GCP", "Terraform", "Kubernetes", "CI/CD"],
+    tags: ["AWS & Azure", "Terraform", "Kubernetes", "CI/CD"],
     relatedSlugs: [
       "full-stack-software-development",
       "qa-automation-and-security",
@@ -627,15 +1323,21 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
   {
     id: "enterprise-clinical",
     slug: "enterprise-tech-and-clinical-systems",
-    number: "(06)",
+    number: "(11)",
     title: "Enterprise Tech & BioClinPharm Solutions",
+    short: "BioClinPharm Alliance",
     shortTitle: "BioClinPharm Alliance",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "Enterprise & BioClinPharm,",
     heroHeadlineMuted: "technology meets domain depth.",
+    description:
+      "Regulated enterprise portals, audit-logged trial systems & joint solutions with partner BioClinPharm.",
     summary:
       "Custom enterprise portals, regulated workflow automation, and clinical data platforms engineered through BlackRock Tech's strategic partnership with BioClinPharm.",
     heroAsset: SITE_ASSETS.partnerLabPreview,
-    heroCaption: "BlackRock Tech × BioClinPharm strategic engineering & regulated systems",
+    heroCaption:
+      "BlackRock Tech × BioClinPharm strategic engineering & regulated systems",
     architectureEyebrow: "• Strategic partnership",
     architectureSummary:
       "Where BlackRock Tech's full-stack software and AI engineering meet BioClinPharm's clinical, data, and regulatory domain leadership.",
@@ -664,7 +1366,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "Cross-continental US & India delivery pods",
     ],
     deliverablesHeading: "Six core enterprise & alliance deliverables",
-    deliverablesCaption: "Auditable enterprise software & joint BioClinPharm solutions",
+    deliverablesCaption:
+      "Auditable enterprise software & joint BioClinPharm solutions",
     deliverables: [
       {
         number: "01",
@@ -711,28 +1414,53 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       },
     ],
     tools: {
-      primary: ["Next.js", "Python", "PostgreSQL", "Audit Logs", "SSO / RBAC", "Analytics"],
-      secondary: ["BioClinPharm", "CDISC UI", "Document AI", "REST APIs", "HIPAA/GCP Aware", "SLAs"],
+      primary: [
+        "Next.js",
+        "Python",
+        "PostgreSQL",
+        "Audit Logs",
+        "SSO / RBAC",
+        "Analytics",
+      ],
+      secondary: [
+        "BioClinPharm",
+        "CDISC UI",
+        "Document AI",
+        "REST APIs",
+        "HIPAA/GCP Aware",
+        "SLAs",
+      ],
     },
-    tags: ["BioClinPharm Partner", "Enterprise Portals", "Workflows", "Governance"],
+    tags: [
+      "BioClinPharm Partner",
+      "Enterprise Portals",
+      "Workflows",
+      "Governance",
+    ],
     relatedSlugs: [
-      "full-stack-software-development",
-      "data-science-and-ai-engineering",
-      "qa-automation-and-security",
+      "clinical-data-management",
+      "sas-programming",
+      "biostatistics",
     ],
   },
   {
     id: "qa-security",
     slug: "qa-automation-and-security",
-    number: "(07)",
+    number: "(12)",
     title: "QA Automation & Security",
+    short: "QA & Security",
     shortTitle: "QA & Security",
+    featured: false,
+    category: "Software & Cloud Engineering",
     heroHeadlineTop: "Automated QA & security,",
     heroHeadlineMuted: "verified on every commit.",
+    description:
+      "Playwright E2E test harnesses, API contract suites, WCAG accessibility & OWASP security audits.",
     summary:
       "End-to-end Playwright test harnesses, API contract suites, accessibility audits, and application security hardening so teams deploy with confidence.",
-    heroAsset: SITE_ASSETS.clinicalPipeline,
-    heroCaption: "Continuous E2E testing, OWASP hardening & accessibility verification",
+    heroAsset: SITE_ASSETS.servicesBiostatistics,
+    heroCaption:
+      "Continuous E2E testing, OWASP hardening & accessibility verification",
     architectureEyebrow: "• Quality & trust",
     architectureSummary:
       "Embedding deterministic automated testing and proactive security reviews directly into pull requests and staging gates.",
@@ -761,7 +1489,8 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       "CI quality gates & release sign-off reports",
     ],
     deliverablesHeading: "Six core QA & security deliverables",
-    deliverablesCaption: "Zero-flake test automation & verifiable security posture",
+    deliverablesCaption:
+      "Zero-flake test automation & verifiable security posture",
     deliverables: [
       {
         number: "01",
@@ -808,8 +1537,22 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
       },
     ],
     tools: {
-      primary: ["Playwright", "Vitest", "OWASP", "TypeScript", "CI Gates", "WCAG AA"],
-      secondary: ["k6 Load", "CSP Headers", "Snyk / Trivy", "axe-core", "Postman", "SOC2 Hygiene"],
+      primary: [
+        "Playwright",
+        "Vitest",
+        "OWASP",
+        "TypeScript",
+        "CI Gates",
+        "WCAG AA",
+      ],
+      secondary: [
+        "k6 Load",
+        "CSP Headers",
+        "Snyk / Trivy",
+        "axe-core",
+        "Postman",
+        "SOC2 Hygiene",
+      ],
     },
     tags: ["Playwright E2E", "OWASP", "Accessibility", "CI Gates"],
     relatedSlugs: [
@@ -819,6 +1562,9 @@ export const SERVICES_DETAIL_DATA: ServiceDetailItem[] = [
     ],
   },
 ];
+
+export const FEATURED_SERVICES: ServiceDetailItem[] =
+  SERVICES_DETAIL_DATA.filter((service) => service.featured);
 
 export function getServiceBySlug(slug: string): ServiceDetailItem | undefined {
   return SERVICES_DETAIL_DATA.find((service) => service.slug === slug);

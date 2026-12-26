@@ -106,6 +106,20 @@ export const SITE_ASSETS = {
     width: 1920,
     height: 820,
   },
+  leaderSumanthPlaceholder: {
+    id: "leader-sumanth-placeholder",
+    src: "/images/leader-sumanth-placeholder.svg",
+    alt: "Portrait placeholder for Sumanth, Founder & CEO at BlackRock Tech",
+    width: 800,
+    height: 600,
+  },
+  leaderMuraliPlaceholder: {
+    id: "leader-murali-placeholder",
+    src: "/images/leader-murali-placeholder.svg",
+    alt: "Portrait placeholder for Murali, Founder of BioClinPharm",
+    width: 800,
+    height: 600,
+  },
 } as const satisfies Record<string, AssetItem>;
 
 export const SITE_VIDEOS = {

@@ -7,7 +7,7 @@ import { PageContainer } from "@/components/global/PageContainer";
 import { Badge } from "@/components/ui/badge";
 
 /**
- * Eight functional delivery disciplines grid with left-to-right lime sweep hover.
+ * Functional delivery disciplines grid with left-to-right lime sweep hover.
  */
 export function AboutTeamsSection() {
   return (
@@ -51,8 +51,8 @@ export function AboutTeamsSection() {
                     <h3 className="font-title text-title-lg text-on-surface">
                       {team.title}
                     </h3>
-                    <p className="font-label text-label-sm text-secondary-text">
-                      {team.nameStatus}
+                    <p className="font-body text-label-sm text-secondary-text text-pretty">
+                      {team.focus}
                     </p>
                   </div>
                 </article>

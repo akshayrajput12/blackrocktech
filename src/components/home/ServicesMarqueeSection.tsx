@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { SERVICE_TITLES } from "@/data/services";
+import { HOME_SERVICES_SECTION_DATA, SERVICE_TITLES } from "@/data/services";
 import { PageContainer } from "@/components/global/PageContainer";
 import { useSmoothScroll } from "@/components/global/SmoothScrollProvider";
 
@@ -55,7 +55,7 @@ export function ServicesMarqueeSection() {
 
   return (
     <section
-      aria-label="Seven BlackRock Tech Capabilities"
+      aria-label={HOME_SERVICES_SECTION_DATA.marqueeAriaLabel}
       className="py-3.5 border-y border-outline bg-surface-alt group/marquee"
     >
       <PageContainer className="overflow-hidden">

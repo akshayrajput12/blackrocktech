@@ -6,9 +6,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
+  Briefcase,
   Building2,
   ChevronDown,
   ClipboardCheck,
+  Code2,
   Compass,
   Database,
   FileText,
@@ -21,30 +23,17 @@ import {
 } from "lucide-react";
 import {
   HEADER_CTA,
+  HEADER_SECONDARY_LINK,
   NAV_MEGA_MENU_DIRECTORY,
   NAV_MEGA_MENU_SERVICES,
 } from "@/data/site";
-import type { NavMegaMenuKey } from "@/types/site";
+import type { NavIconKey, NavMegaMenuKey } from "@/types/site";
 import { NorthEastArrow } from "@/components/global/MotionPrimitives";
 import { PageContainer } from "@/components/global/PageContainer";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type IconKey =
-  | "microscope"
-  | "database"
-  | "clipboard"
-  | "chart"
-  | "layers"
-  | "shield"
-  | "file"
-  | "globe"
-  | "sparkles"
-  | "users"
-  | "building"
-  | "compass";
-
-const ICON_MAP: Record<IconKey, React.ComponentType<{ className?: string }>> = {
+const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> = {
   microscope: Microscope,
   database: Database,
   clipboard: ClipboardCheck,
@@ -57,9 +46,11 @@ const ICON_MAP: Record<IconKey, React.ComponentType<{ className?: string }>> = {
   users: Users,
   building: Building2,
   compass: Compass,
+  briefcase: Briefcase,
+  code: Code2,
 };
 
-export function NavbarIcon({ name, className }: { name: IconKey; className?: string }) {
+export function NavbarIcon({ name, className }: { name: NavIconKey; className?: string }) {
   const Icon = ICON_MAP[name];
   return <Icon className={cn("h-4 w-4", className)} aria-hidden="true" />;
 }
@@ -161,10 +152,20 @@ export function MobileNavDrawer({
 
               {ACCORDION_GROUPS.map(({ key, label }) => {
                 const isOpen = openAccordion === key;
-                const items =
+                const items: Array<{ title: string; href: string; external?: boolean; badge?: string }> =
                   key === "services"
-                    ? NAV_MEGA_MENU_SERVICES.map((s) => ({ title: s.title, href: s.href }))
-                    : NAV_MEGA_MENU_DIRECTORY[key].flatMap((col) => col.items);
+                    ? NAV_MEGA_MENU_SERVICES.map((s) => ({
+                        title: s.title,
+                        href: s.href,
+                        badge: s.badge,
+                      }))
+                    : NAV_MEGA_MENU_DIRECTORY[key].flatMap((col) =>
+                        col.items.map((item) => ({
+                          title: item.title,
+                          href: item.href,
+                          external: item.external,
+                        }))
+                      );
 
                 return (
                   <div key={key} className="border-b border-outline/70 py-2">
@@ -191,19 +192,41 @@ export function MobileNavDrawer({
                             All Services
                           </Link>
                         )}
-                        {items.map((item) => (
-                          <Link key={item.title} href={item.href} onClick={(e) => onLinkClick(e, item.href)} className="py-1.5 font-label text-label-md text-secondary-text hover:text-on-surface">
-                            {item.title}
-                          </Link>
-                        ))}
+                        {items.map((item) =>
+                          item.external ? (
+                            <a
+                              key={item.title}
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-1.5 font-label text-label-md text-primary hover:underline"
+                            >
+                              {item.title}
+                            </a>
+                          ) : (
+                            <Link
+                              key={item.title}
+                              href={item.href}
+                              onClick={(e) => onLinkClick(e, item.href)}
+                              className="flex items-center gap-2 py-1.5 font-label text-label-md text-secondary-text hover:text-on-surface"
+                            >
+                              <span>{item.title}</span>
+                              {item.badge && (
+                                <span className="rounded-full bg-lime px-2 py-0.5 font-label text-label-sm leading-none text-on-lime">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </Link>
+                          )
+                        )}
                       </div>
                     )}
                   </div>
                 );
               })}
 
-              <Link href="/career" onClick={(e) => onLinkClick(e, "/career")} className="border-b border-outline/70 py-3 font-headline text-title-md text-on-surface">
-                Careers
+              <Link href={HEADER_SECONDARY_LINK.href} onClick={(e) => onLinkClick(e, HEADER_SECONDARY_LINK.href)} className="border-b border-outline/70 py-3 font-headline text-title-md text-on-surface">
+                {HEADER_SECONDARY_LINK.label}
               </Link>
               <Link href="/contact" onClick={(e) => onLinkClick(e, "/contact")} className="py-3 font-headline text-title-md text-on-surface">
                 Contact

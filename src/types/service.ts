@@ -1,5 +1,20 @@
 import type { AssetItem } from "@/types/site";
 
+export type ServiceCategory =
+  | "Talent & Consulting"
+  | "Clinical & Biometrics"
+  | "Software & Cloud Engineering";
+
+export interface Service {
+  slug: string;
+  title: string;
+  short: string;
+  description: string;
+  tags: string[];
+  featured: boolean;
+  category: ServiceCategory;
+}
+
 export interface ServiceDeliverableItem {
   number: string;
   icon: "dataset" | "analytics" | "code" | "factCheck" | "schema" | "package";
@@ -19,11 +34,9 @@ export interface ServiceOverviewColumn {
   body: string;
 }
 
-export interface ServiceDetailItem {
+export interface ServiceDetailItem extends Service {
   id: string;
-  slug: string;
   number: string;
-  title: string;
   shortTitle: string;
   heroHeadlineTop: string;
   heroHeadlineMuted: string;
@@ -45,6 +58,5 @@ export interface ServiceDetailItem {
     primary: string[];
     secondary: string[];
   };
-  tags: string[];
   relatedSlugs: string[];
 }

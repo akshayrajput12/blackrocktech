@@ -1,14 +1,20 @@
 "use client";
 
 import * as React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { GLOBAL_OFFICE_ROWS_DATA } from "@/data/about";
+import {
+  getOfficeAddressString,
+  getOfficeDirectionsUrl,
+  getPhoneTelHref,
+} from "@/data/site";
 import { RevealUp } from "@/components/global/MotionPrimitives";
 import { PageContainer } from "@/components/global/PageContainer";
 import { Badge } from "@/components/ui/badge";
 
 /**
- * Shared global office rows strip with live IST/EST timezone clocks
- * and left-to-right lime sweep hover highlight. Used on `/about` and `/career`.
+ * Shared global office rows strip (USA first) with live EST/IST timezone clocks,
+ * phone links, and Google Maps directions links. Used on `/about` and `/career`.
  */
 export function GlobalOfficesRowsSection() {
   const [liveTimes, setLiveTimes] = React.useState<{
@@ -58,10 +64,10 @@ export function GlobalOfficesRowsSection() {
 
             <div className="flex flex-wrap items-center gap-3 font-label text-label-sm text-secondary-text tabular-nums">
               <span className="rounded-full bg-surface-alt border border-outline px-3.5 py-1.5 text-on-surface">
-                IST {liveTimes ? liveTimes.IST : "--:--"}
+                EST {liveTimes ? liveTimes.EST : "--:--"}
               </span>
               <span className="rounded-full bg-surface-alt border border-outline px-3.5 py-1.5 text-on-surface">
-                EST {liveTimes ? liveTimes.EST : "--:--"}
+                IST {liveTimes ? liveTimes.IST : "--:--"}
               </span>
             </div>
           </div>
@@ -69,30 +75,46 @@ export function GlobalOfficesRowsSection() {
 
         <div className="flex flex-col border-t border-outline">
           {GLOBAL_OFFICE_ROWS_DATA.offices.map((office, idx) => (
-            <RevealUp key={office.city} delay={idx * 0.04} y={14}>
+            <RevealUp key={office.id} delay={idx * 0.04} y={14}>
               <div className="group relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start lg:items-center py-7 px-4 border-b border-outline">
-                {/* Left-to-Right Lime Hover Sweep */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-lime/35 origin-left scale-x-0 transition-transform duration-sweep ease-accordion-expand group-hover:scale-x-100"
                 />
 
-                <div className="relative z-10 min-w-0 lg:col-span-3 flex items-center gap-3">
+                <div className="relative z-10 min-w-0 lg:col-span-3 flex flex-wrap items-center gap-3">
                   <Badge variant="limeCompact" className="tabular-nums">
                     {office.timezone}
                     {liveTimes ? ` · ${liveTimes[office.timezone]}` : ""}
                   </Badge>
                   <span className="font-headline text-title-lg text-on-surface">
-                    {office.city}
+                    {office.isHQ ? `${office.label} (HQ)` : office.label}
                   </span>
                 </div>
 
-                <div className="relative z-10 min-w-0 lg:col-span-6 font-body text-body-md text-secondary-text text-pretty">
-                  {office.address}
+                <div className="relative z-10 min-w-0 lg:col-span-5 font-body text-body-md text-secondary-text text-pretty">
+                  {getOfficeAddressString(office)}
                 </div>
 
-                <div className="relative z-10 min-w-0 lg:col-span-3 lg:text-right font-label text-label-md text-on-surface tabular-nums">
-                  {office.phone}
+                <div className="relative z-10 min-w-0 lg:col-span-2 font-label text-label-md text-on-surface tabular-nums">
+                  <a
+                    href={getPhoneTelHref(office.phone)}
+                    className="hover:text-primary transition-colors"
+                  >
+                    {office.phone}
+                  </a>
+                </div>
+
+                <div className="relative z-10 min-w-0 lg:col-span-2 lg:text-right">
+                  <a
+                    href={getOfficeDirectionsUrl(office)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline"
+                  >
+                    <span>{GLOBAL_OFFICE_ROWS_DATA.directionsLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </RevealUp>

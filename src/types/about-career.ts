@@ -1,4 +1,4 @@
-import type { AssetItem } from "@/types/site";
+import type { AssetItem, Leader } from "@/types/site";
 
 export interface AboutPortraitPanel {
   number: string;
@@ -16,6 +16,10 @@ export interface CollaborationPartnerCard {
   description: string;
   footerLeft: string;
   footerRight: string;
+  externalLink?: {
+    label: string;
+    href: string;
+  };
   variant: "surfaceAlt" | "forest";
 }
 
@@ -34,17 +38,13 @@ export interface AboutCapabilityItem {
   variant?: "surfaceAlt" | "lime";
 }
 
-export interface AboutLeaderItem {
-  role: string;
-  nameStatus: string;
-  bio: string;
-}
+export type AboutLeaderItem = Leader;
 
 export interface AboutTeamDisciplineItem {
   number: string;
   badge: string;
   title: string;
-  nameStatus: string;
+  focus: string;
 }
 
 export interface AboutProcessStepItem {
@@ -53,21 +53,14 @@ export interface AboutProcessStepItem {
   description: string;
 }
 
-export interface OfficeRowItem {
-  timezone: "IST" | "EST";
-  city: string;
-  address: string;
-  phone: string;
-}
-
 export type CareerDepartment =
   | "All"
+  | "Staffing & Consulting"
+  | "Clinical & Biometrics"
   | "Full-Stack Engineering"
   | "UI/UX & Product Design"
   | "Data Science & AI"
-  | "Mobile Engineering"
   | "Cloud & DevOps"
-  | "Enterprise Systems"
   | "QA & Security";
 
 export interface CareerValueCardItem {

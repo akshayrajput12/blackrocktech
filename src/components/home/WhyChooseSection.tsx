@@ -39,11 +39,11 @@ export function WhyChooseSection() {
           <div className="flex flex-col gap-4">
             <RevealUp delay={0.05} y={24}>
               <h2 className="font-display text-[clamp(32px,4.6vw,64px)] leading-[1.02] tracking-[-0.035em] max-w-[16ch] text-on-forest text-balance">
-                Built as{" "}
+                {WHY_CHOOSE_DATA.headlinePrimary}{" "}
                 <span className="font-serif italic font-normal text-lime">
-                  one
+                  {WHY_CHOOSE_DATA.headlineAccent}
                 </span>{" "}
-                unified studio.
+                {WHY_CHOOSE_DATA.headlineSuffix}
               </h2>
             </RevealUp>
           </div>
@@ -55,7 +55,7 @@ export function WhyChooseSection() {
           </RevealUp>
         </div>
 
-        {/* Polished Responsive Bento Grid */}
+        {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-4 sm:gap-5 pt-10 sm:pt-12">
           {/* Featured Tall Visual Bento Card */}
           <motion.div
@@ -85,7 +85,7 @@ export function WhyChooseSection() {
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 flex items-end justify-between gap-4">
                 <div className="flex flex-col gap-2 min-w-0">
                   <span className="inline-flex w-fit items-center rounded-full bg-lime/15 border border-lime/35 px-3 py-1 font-mono text-label-sm text-lime">
-                    Unified Delivery
+                    {WHY_CHOOSE_DATA.featuredPillLabel}
                   </span>
                   <h3 className="font-display text-title-lg text-on-forest text-balance">
                     {WHY_CHOOSE_DATA.pipelineCard.title}
@@ -157,7 +157,7 @@ export function WhyChooseSection() {
             );
           })}
 
-          {/* Bottom Full-Width Expertise Strip Bento */}
+          {/* Bottom Full-Width Expertise Strip */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -171,7 +171,7 @@ export function WhyChooseSection() {
           >
             <div className="rounded-2xl border border-outline-dark bg-surface-dark/60 px-6 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <span className="font-mono text-label-sm uppercase tracking-wider text-lime shrink-0">
-                Core Capabilities
+                {WHY_CHOOSE_DATA.bottomStripLabel}
               </span>
               <div className="flex flex-wrap gap-2">
                 {WHY_CHOOSE_DATA.expertiseChips.map((chip) => (

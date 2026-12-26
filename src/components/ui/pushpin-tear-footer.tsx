@@ -535,7 +535,7 @@ export default function PushpinTearFooter({
   sideLinks = DEFAULT_SIDES,
   copyright = "© 2026 BLACKROCK TECH LLC",
   credit = "Lansdale, PA",
-  handle = { label: "theblackrocktechnology.com", href: "https://theblackrocktechnology.com" },
+  handle = { label: "theblackrocktechnology.com", href: "/" },
   sheet = "#06281a",
   paper = "#fafaf8",
   sheetInk = "#ffffff",

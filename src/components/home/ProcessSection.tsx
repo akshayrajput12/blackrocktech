@@ -8,24 +8,15 @@ import { StepStack, type Step } from "@/components/ui/step-stack";
 
 const STEP_ICONS = [Compass, Layers, Cpu, ShieldCheck, Rocket] as const;
 
-const STEP_DELIVERABLES: string[][] = [
-  ["Architecture Blueprint", "Tech Stack & Scope", "Sprint Roadmap"],
-  ["Figma Design Tokens", "Interactive Prototypes", "Component Specs"],
-  ["Next.js & Python APIs", "Cloud & ETL Pipelines", "AI Workflows"],
-  ["Automated E2E Suites", "WCAG & Load Audits", "Security Hardening"],
-  ["Zero-Downtime CI/CD", "Live Telemetry", "Ongoing Iteration"],
-];
-
 const PROCESS_STEPS: Step[] = PROCESS_DATA.steps.map((step, i) => {
   const Icon = STEP_ICONS[i] ?? Rocket;
-  const deliverables = STEP_DELIVERABLES[i] ?? [];
+  const deliverables = step.deliverables ?? [];
 
   return {
     label: `Step ${step.number} of ${PROCESS_DATA.steps.length}: ${step.title}. ${step.description}`,
     content: (
       <div className="h-full w-full bg-[var(--step-bg,var(--palette-surface))] text-[var(--step-ink,var(--palette-on-surface))] ring-1 ring-inset ring-outline [container-type:size]">
         <div className="flex h-full flex-col px-[8cqw] pt-[8.5cqw] pb-[7.5cqw]">
-          {/* Top row: big step numeral + subtle stage icon */}
           <div className="flex items-start justify-between gap-[4cqw]">
             <span className="font-display text-[26cqw] leading-[0.78] font-light tracking-[-0.07em] text-[var(--step-accent,var(--palette-primary))] tabular-nums">
               {step.number}
@@ -43,7 +34,6 @@ const PROCESS_STEPS: Step[] = PROCESS_DATA.steps.map((step, i) => {
             {step.description}
           </p>
 
-          {/* Compact deliverable pills */}
           <div className="mt-[3.5cqw] flex flex-wrap gap-[1.5cqw]">
             {deliverables.map((d) => (
               <span
@@ -55,7 +45,6 @@ const PROCESS_STEPS: Step[] = PROCESS_DATA.steps.map((step, i) => {
             ))}
           </div>
 
-          {/* Progress track: one segment per stage, filled up to this card */}
           <span className="mt-[5.5cqw] flex gap-[1.6cqw]" aria-hidden="true">
             {PROCESS_DATA.steps.map((_, j) => (
               <span
@@ -85,7 +74,7 @@ export function ProcessSection() {
       id="process"
       aria-labelledby="process-heading"
       steps={PROCESS_STEPS}
-      marquee="How We Ship"
+      marquee={PROCESS_DATA.marquee}
       length={4.5}
       tint="var(--palette-primary)"
       tintInk="var(--palette-on-primary)"
@@ -94,7 +83,6 @@ export function ProcessSection() {
       className="bg-surface-alt text-on-surface border-b border-outline"
       marqueeClassName="font-display text-[clamp(4.5rem,12vw,12rem)] leading-none font-light tracking-[-0.045em] text-primary/10"
     >
-      {/* Subtle ambient lime/forest glow + film grain under the marquee & deck */}
       <div className="pointer-events-none absolute inset-0 bg-surface-alt brt-film-grain" />
       <div
         className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-[68svh]"
@@ -104,7 +92,6 @@ export function ProcessSection() {
         }}
       />
 
-      {/* Editorial Section Header pinned cleanly at the top of the viewport */}
       <div className="pointer-events-none relative z-10 pt-16 sm:pt-20 lg:pt-24">
         <PageContainer>
           <div className="flex flex-col gap-3 sm:gap-4">
@@ -112,9 +99,9 @@ export function ProcessSection() {
               id="process-heading"
               className="font-display text-[clamp(28px,4vw,56px)] leading-[1.02] tracking-[-0.035em] text-on-surface text-balance"
             >
-              Five deliberate{" "}
+              {PROCESS_DATA.headlinePrimary}{" "}
               <span className="font-serif italic font-normal text-primary">
-                stages.
+                {PROCESS_DATA.headlineAccent}
               </span>
             </h2>
           </div>

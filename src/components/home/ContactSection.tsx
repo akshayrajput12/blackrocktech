@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { CONTACT_DATA } from "@/data/home";
 import { SERVICE_TITLES } from "@/data/services";
+import { InteractiveOfficesMap } from "@/components/shared/InteractiveOfficesMap";
 import {
   MagneticWrap,
   NorthEastArrow,
@@ -24,29 +25,9 @@ interface FormState {
   message: string;
 }
 
-const CONDENSED_CONTACT_ROWS = [
-  {
-    label: CONTACT_DATA.details[0]?.label ?? "Email",
-    lines: CONTACT_DATA.details[0]?.lines ?? ["hr@bioclinpharm.com"],
-    tabular: false,
-  },
-  {
-    label: CONTACT_DATA.details[1]?.label ?? "Phone",
-    lines: CONTACT_DATA.details[1]?.lines ?? [
-      "+91-9182665924 / +91-9390281309",
-      "USA +1 (484) 630-1569",
-    ],
-    tabular: true,
-  },
-  {
-    label: "Global Hubs",
-    lines: ["Bangalore · Hyderabad · Devon, PA · Cincinnati, OH"],
-    tabular: false,
-  },
-] as const;
-
 /**
- * Spacious contact section pairing condensed global contact rows with an enquiry form.
+ * Homepage contact section pairing canonical contact details, interactive
+ * office map selector (USA first), and the service-linked enquiry form.
  */
 export function ContactSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -71,27 +52,32 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-surface text-on-surface py-28 sm:py-36 lg:py-44"
+      className="bg-surface text-on-surface py-24 sm:py-32 lg:py-36"
     >
-      <PageContainer>
+      <PageContainer className="flex flex-col gap-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: Condensed Contact Details & Global Hubs */}
-          <div className="min-w-0 lg:col-span-5 flex flex-col gap-10">
+          {/* Left: Canonical Contact Details */}
+          <div className="min-w-0 lg:col-span-5 flex flex-col gap-8">
             <div className="flex flex-col gap-5">
+              <RevealUp y={12}>
+                <span className="font-label text-label-md text-on-surface">
+                  {CONTACT_DATA.eyebrow}
+                </span>
+              </RevealUp>
               <RevealUp delay={0.05} y={24}>
                 <h2
                   id="contact-heading"
                   className="font-display text-[clamp(32px,4.6vw,64px)] leading-[1.02] tracking-[-0.035em] text-on-surface text-balance"
                 >
-                  Let&apos;s build{" "}
+                  {CONTACT_DATA.headlinePrimary}{" "}
                   <span className="font-serif italic font-normal text-primary">
-                    together.
+                    {CONTACT_DATA.headlineAccent}
                   </span>
                 </h2>
               </RevealUp>
 
               <RevealUp delay={0.1} y={18}>
-                <p className="font-body text-body-lg text-secondary-text text-pretty max-w-[40ch]">
+                <p className="font-body text-body-lg text-secondary-text text-pretty max-w-[42ch]">
                   {CONTACT_DATA.description}
                 </p>
               </RevealUp>
@@ -99,30 +85,31 @@ export function ContactSection() {
 
             <RevealUp delay={0.14} y={18}>
               <div className="flex flex-col divide-y divide-outline border-y border-outline">
-                {CONDENSED_CONTACT_ROWS.map((group) => (
-                  <div
-                    key={group.label}
-                    className="group/city relative overflow-hidden py-5 px-3 flex flex-col gap-1.5"
+                <div className="py-5 px-3 flex flex-col gap-1.5">
+                  <span className="font-mono text-label-sm tracking-wider text-secondary-text">
+                    {CONTACT_DATA.emailLabel}
+                  </span>
+                  <a
+                    href={`mailto:${CONTACT_DATA.email}`}
+                    className="font-body text-body-md text-on-surface hover:text-primary transition-colors w-fit"
                   >
+                    {CONTACT_DATA.email}
+                  </a>
+                </div>
+
+                <div className="py-5 px-3 flex flex-col gap-1.5">
+                  <span className="font-mono text-label-sm tracking-wider text-secondary-text">
+                    {CONTACT_DATA.phoneLabel}
+                  </span>
+                  {CONTACT_DATA.phoneLines.map((line) => (
                     <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-lime/45 origin-left scale-x-0 transition-transform duration-sweep ease-accordion-expand group-hover/city:scale-x-100 motion-reduce:transition-none"
-                    />
-                    <span className="relative z-10 font-mono text-label-sm tracking-wider text-secondary-text transition-colors duration-state-change group-hover/city:text-on-surface motion-reduce:transition-none">
-                      {group.label}
+                      key={line}
+                      className="font-body text-body-md text-on-surface tabular-nums"
+                    >
+                      {line}
                     </span>
-                    {group.lines.map((line) => (
-                      <span
-                        key={line}
-                        className={`relative z-10 font-body text-body-md text-on-surface ${
-                          group.tabular ? "tabular-nums" : ""
-                        }`}
-                      >
-                        {line}
-                      </span>
-                    ))}
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </RevealUp>
           </div>
@@ -179,7 +166,10 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-md text-on-surface">
-                      {CONTACT_DATA.form.companyLabel} <span className="text-secondary-text font-normal">(optional)</span>
+                      {CONTACT_DATA.form.companyLabel}{" "}
+                      <span className="text-secondary-text font-normal">
+                        (optional)
+                      </span>
                     </span>
                     <Input
                       type="text"
@@ -276,6 +266,16 @@ export function ContactSection() {
             </RevealUp>
           </div>
         </div>
+
+        {/* Interactive Offices & Lazy Google Map (USA First) */}
+        <RevealUp delay={0.12} y={20}>
+          <div className="flex flex-col gap-5 pt-4 border-t border-outline">
+            <span className="font-label text-label-md text-on-surface">
+              • {CONTACT_DATA.officesLabel}
+            </span>
+            <InteractiveOfficesMap offices={CONTACT_DATA.offices} compact />
+          </div>
+        </RevealUp>
       </PageContainer>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { SERVICE_TITLES } from "@/data/services";
 import { ServicesHeroSection } from "@/components/services/ServicesHeroSection";
 import { ServicesLifecycleSection } from "@/components/services/ServicesLifecycleSection";
 import { ServicesListSection } from "@/components/services/ServicesListSection";
@@ -11,12 +12,13 @@ import { ServiceFinalCtaSection } from "@/components/services/ServiceFinalCtaSec
 import { useSmoothScroll } from "@/components/global/SmoothScrollProvider";
 
 /**
- * Modular `/services` page composition combining hero, clinical lifecycle,
- * interactive 7-service accordion, capabilities, process steps, enquiry, and CTA.
+ * Modular `/services` page composition combining hero, lifecycle,
+ * interactive 12-service accordion (5 featured + 7 engineering), capabilities,
+ * process steps, enquiry, and CTA.
  */
 export function Services() {
   const [selectedService, setSelectedService] = React.useState(
-    "Full-Stack Software Development"
+    SERVICE_TITLES[0] ?? ""
   );
   const { scrollTo } = useSmoothScroll();
 
